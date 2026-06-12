@@ -1,0 +1,3 @@
+/* Minimal offline fallback: pages remain styled even without FontAwesome CDN. */
+.fas,.far,.fa{font-family:inherit!important;font-weight:inherit!important;}
+.fa-envelope:before{content:"✉"}.fa-lock:before{content:"🔒"}.fa-user:before{content:"👤"}.fa-arrow-right:before{content:"→"}.fa-eye:before{content:"👁"}.fa-eye-slash:before{content:"👁"}.fa-circle-exclamation:before{content:"!"}.fa-arrow-left:before{content:"←"}.fa-paper-plane:before{content:"✈"}.fa-check:before{content:"✓"}.fa-circle-check:before{content:"✓"}.fa-shield-halved:before{content:"🛡"}.fa-arrow-right-to-bracket:before{content:"→"}

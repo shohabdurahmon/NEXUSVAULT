@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top 10 Most Anticipated Games of 2025 — NexusVault Blog</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .author-card {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 1.25rem; margin-top: 2.5rem;
+    }
+    .author-avatar {
+      width: 60px; height: 60px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent-violet), var(--accent-cyan));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; color: #fff;
+    }
+    .author-name { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--text-bright); }
+    .author-role { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-cyan); letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+    .author-bio  { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
+
+    .share-bar {
+      display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      padding: 1.25rem; background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); margin-top: 2rem;
+    }
+    .share-label { font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.06em; text-transform: uppercase; margin-right: 0.25rem; }
+    .share-btn {
+      padding: 0.4rem 1rem; border-radius: 100px; border: 1px solid var(--border-subtle);
+      background: transparent; color: var(--text-secondary); cursor: pointer; font-size: 0.82rem;
+      font-family: var(--font-body); transition: var(--transition-smooth); display: flex; align-items: center; gap: 0.4rem;
+    }
+    .share-btn:hover { border-color: var(--border-glow); color: var(--accent-cyan); }
+
+    .progress-bar {
+      position: fixed; top: var(--nav-h); left: 0; right: 0; height: 3px; z-index: 999;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet));
+      transform-origin: left; transform: scaleX(0); transition: transform 0.1s linear;
+    }
+
+    .toc {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 1.5rem; margin-bottom: 1.5rem;
+    }
+    .toc-title { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-bright); margin-bottom: 1rem; }
+    .toc-links { display: flex; flex-direction: column; gap: 0.5rem; }
+    .toc-links a { font-size: 0.85rem; color: var(--text-secondary); transition: var(--transition-smooth); padding: 0.2rem 0; display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border-subtle); }
+    .toc-links a:last-child { border-bottom: none; }
+    .toc-links a:hover { color: var(--accent-cyan); padding-left: 0.3rem; }
+    .toc-links a::before { content: '▸'; color: var(--accent-cyan); font-size: 0.7rem; flex-shrink: 0; }
+  </style>
+  <link rel="stylesheet" href="css/enhancements.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orb bg-orb-1" style="opacity:0.05"></div>
+
+  <!-- Reading progress -->
+  <div class="progress-bar" id="reading-progress"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="20,2 38,10 38,30 20,38 2,30 2,10" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+            <polygon points="20,8 32,14 32,26 20,32 8,26 8,14" fill="rgba(0,229,255,0.08)" stroke="#7c3aed" stroke-width="1"/>
+            <circle cx="20" cy="20" r="4" fill="#00e5ff"/>
+            <line x1="20" y1="8" x2="20" y2="14" stroke="#00e5ff" stroke-width="1.5"/>
+            <line x1="20" y1="26" x2="20" y2="32" stroke="#00e5ff" stroke-width="1.5"/>
+            <line x1="8" y1="14" x2="13" y2="17" stroke="#7c3aed" stroke-width="1.5"/>
+            <line x1="32" y1="14" x2="27" y2="17" stroke="#7c3aed" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="logo-text"><span>NEXUS</span><span>VAULT</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Store</a>
+        <a href="wishlist.html" class="nav-link"><i class="fas fa-heart" style="color:#ff4081"></i> Wishlist</a>
+        <a href="blog.html" class="nav-link active">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost btn-sm">Chiqish</a>
+        <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav-mobile">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="products.html" class="nav-link">Store</a>
+    <a href="wishlist.html" class="nav-link"><i class="fas fa-heart" style="color:#ff4081"></i> Wishlist</a>
+    <a href="blog.html" class="nav-link active">Blog</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Chiqish</a>
+      <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:calc(var(--nav-h) + 2rem)">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.82rem;color:var(--text-muted);margin-bottom:2rem;font-family:var(--font-mono)">
+        <a href="index.html" style="color:var(--text-muted)" onmouseover="this.style.color='var(--accent-cyan)'" onmouseout="this.style.color='var(--text-muted)'">Home</a>
+        <i class="fas fa-chevron-right" style="font-size:0.65rem"></i>
+        <a href="blog.html" style="color:var(--text-muted)" onmouseover="this.style.color='var(--accent-cyan)'" onmouseout="this.style.color='var(--text-muted)'">Blog</a>
+        <i class="fas fa-chevron-right" style="font-size:0.65rem"></i>
+        <span style="color:var(--text-primary)">Top 10 Games of 2025</span>
+      </div>
+
+      <div class="blog-layout">
+        <!-- Article -->
+        <article>
+          <div class="blog-detail-header fade-in">
+            <div class="blog-detail-meta" style="margin-bottom:1rem">
+              <span class="tag">News</span>
+              <span><i class="far fa-calendar-alt"></i> May 1, 2025</span>
+              <span><i class="far fa-clock"></i> 8 min read</span>
+              <span><i class="far fa-eye"></i> 24,180 views</span>
+            </div>
+            <h1 class="blog-detail-title">CS</h1>
+            <p style="color:var(--text-secondary);font-size:1.05rem;line-height:1.7;margin-top:1rem">juda zor oyin</p>
+          </div>
+
+          <div class="blog-detail-img fade-in">
+            <img src="media/blog/b706eff22f1e4874143ede3547a2a35a.webp" alt="Top Games 2025">
+          </div>
+
+          <div class="blog-detail-content fade-in">
+            <p>2025 is shaping up to be one of the most stacked years in gaming history. With major studios finally delivering on long-held promises and an indie scene operating at peak creativity, there's something here for every kind of player.</p>
+
+            <blockquote>"2025 may be remembered as the year gaming truly grew up — technically, narratively, and artistically." — NexusVault Editorial Team</blockquote>
+
+            <h2 id="tier-s">S-Tier: The Must-Plays</h2>
+            <p>These games aren't just anticipated — they're events. The kind of releases that reshape the industry and dominate conversations for years.</p>
+
+            <h3>1. Cyber Renegade X — Already Out, Still Dominating</h3>
+            <p>Nexus Interactive's magnum opus needs no introduction. If you haven't already dived into Neo-Kazan's neon-drenched megacity, you're missing the most important game of the decade. The RPG systems are unmatched, the story branches are staggering, and the world feels genuinely alive in a way no game has managed before.</p>
+
+            <ul>
+              <li>80+ hour main campaign with 6 distinct endings</li>
+              <li>Full neural implant customization system</li>
+              <li>Living city AI that reacts to every action</li>
+              <li>Multiplayer faction wars launching in July</li>
+            </ul>
+
+            <h3>2. Iron Covenant: The Fallen Kings</h3>
+            <p>The dark fantasy sequel everyone waited 5 years for. Iron Covenant's first game was already a masterpiece of moral complexity — its sequel reportedly doubles down on kingdom management, lets you trigger continent-wide wars, and features an AI-driven NPC memory system that never forgets your sins.</p>
+
+            <h2 id="tier-a">A-Tier: Essential Experiences</h2>
+            <p>These games might not be household names yet, but they're the ones our editors keep talking about in Slack. Several of them are positioned to be sleeper hits of the year.</p>
+
+            <h3>3. Starfall Odyssey: Ascension</h3>
+            <p>The space strategy genre gets a jaw-dropping entry with Starfall Odyssey's first major expansion. 100+ star systems, full diplomatic AI overhaul, and a narrative campaign that finally gives the lore room to breathe. If you bounced off the original for being too dry, Ascension fixes everything.</p>
+
+            <h3>4. Void Protocol Season 2</h3>
+            <p>The tactical FPS that took competitive gaming by storm last year returns with a full second season. New zero-gravity maps, three new agent classes, and a ranked overhaul that actually rewards strategy over raw aim. It's the best competitive shooter no one is talking about.</p>
+
+            <blockquote>"Void Protocol Season 2 is what happens when developers actually listen to their community." — Competitive Gaming Weekly</blockquote>
+
+            <h3>5. Abyssal Descent</h3>
+            <p>Horror fans, this one's for you. A deep-sea survival horror with genuinely terrifying creature AI and a mystery narrative that unfolds across 15+ hours. The developer's commitment to atmosphere over jump scares makes this a rare treat in a genre that often settles for cheap frights.</p>
+
+            <h2 id="indie-picks">Indie Picks Worth Your Attention</h2>
+            <p>The indie scene in 2025 is arguably more exciting than the AAA landscape. These titles prove that creativity beats budget every time.</p>
+
+            <h3>6–10: The Under-the-Radar Gems</h3>
+            <p>Our final five picks include <strong>Pixel Frontier</strong> (a hand-crafted platformer with branching timelines), <strong>Hollow Meridian</strong> (a narrative puzzle game that breaks the fourth wall in stunning ways), <strong>Echo Farm</strong> (cozy co-op with surprising depth), <strong>REDSHIFT</strong> (a retro-styled shooter with procedural level design that stays fresh forever), and <strong>The Last Cartographer</strong> (an exploration game that makes map-drawing genuinely meditative).</p>
+
+            <p>Whatever your genre, budget, or platform of choice — 2025 has something extraordinary waiting for you. Check the NexusVault store for the best prices, instant delivery, and our exclusive bundles on every title listed above.</p>
+          </div>
+
+          <!-- Author -->
+          <div class="author-card fade-in">
+            <div class="author-avatar">JD</div>
+            <div>
+              <div class="author-role">Senior Editor · NexusVault</div>
+              <div class="author-name">Jordan Delacroix</div>
+              <div class="author-bio">Jordan has covered the gaming industry for 9 years, with bylines in IGN, PC Gamer, and Kotaku. Specializes in RPGs, narrative design, and hardware deep-dives.</div>
+            </div>
+          </div>
+
+          <!-- Share -->
+          <div class="share-bar fade-in">
+            <span class="share-label"><i class="fas fa-share-alt"></i> Share</span>
+            <button class="share-btn" onclick="showToast('Link copied to clipboard!','success')"><i class="fas fa-link"></i> Copy Link</button>
+            <button class="share-btn" onclick="showToast('Shared on Twitter!','success')"><i class="fab fa-twitter" style="color:#1da1f2"></i> Twitter</button>
+            <button class="share-btn" onclick="showToast('Shared on Discord!','success')"><i class="fab fa-discord" style="color:#5865f2"></i> Discord</button>
+            <button class="share-btn" onclick="showToast('Saved to Reddit!','success')"><i class="fab fa-reddit" style="color:#ff4500"></i> Reddit</button>
+          </div>
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="blog-sidebar fade-in">
+          <!-- Table of Contents -->
+          <div class="toc">
+            <div class="toc-title"><i class="fas fa-list" style="color:var(--accent-cyan);margin-right:0.4rem"></i> Contents</div>
+            <div class="toc-links">
+              <a href="#tier-s">S-Tier: The Must-Plays</a>
+              <a href="#tier-a">A-Tier: Essential Experiences</a>
+              <a href="#indie-picks">Indie Picks</a>
+            </div>
+          </div>
+
+          <!-- Recent Posts -->
+          <div class="sidebar-widget">
+            <div class="sidebar-title">Recent Articles</div>
+            <div class="sidebar-links">
+              <a href="blog_detail_blog.pk.html">
+                <span>Gaming PC Under $800</span>
+                <span style="font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted)">Apr 22</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tags Cloud -->
+          <div class="sidebar-widget">
+            <div class="sidebar-title">Topics</div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+              <a href="blog.html" class="tag-chip">RPG</a>
+              <a href="blog.html" class="tag-chip">Reviews</a>
+              <a href="blog.html" class="tag-chip">Hardware</a>
+              <a href="blog.html" class="tag-chip">FPS</a>
+              <a href="blog.html" class="tag-chip">Indie</a>
+              <a href="blog.html" class="tag-chip">Deals</a>
+              <a href="blog.html" class="tag-chip">Guides</a>
+              <a href="blog.html" class="tag-chip">2025</a>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="sidebar-widget" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(0,229,255,0.08));border-color:rgba(124,58,237,0.3);text-align:center">
+            <div style="font-size:1.5rem;margin-bottom:0.75rem">🎮</div>
+            <div class="sidebar-title" style="text-align:center;border-bottom:none;padding-bottom:0">Get Games Cheaper</div>
+            <p style="font-size:0.82rem;color:var(--text-secondary);margin:0.5rem 0 1rem;line-height:1.5">All games from this article are in the NexusVault store — often 40-60% cheaper.</p>
+            <a href="products.html" class="btn btn-primary btn-sm w-full">Browse Store</a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Related Posts -->
+      <div class="divider"></div>
+
+
+      <h2 class="section-title" style="font-size:1.5rem;margin-bottom:1.5rem">More From the <em>Blog</em></h2>
+      <div class="blog-grid" style="grid-template-columns:repeat(3,1fr)">
+        <a href="blog_detail_blog.pk.html" class="card blog-card fade-in">
+          <div class="blog-img-wrap"><img src="media/blog/b706eff22f1e4874143ede3547a2a35a.webp" alt="PC Build" loading="lazy"></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span class="tag">Guide</span><span><i class="far fa-calendar-alt"></i> Apr 22</span></div>
+            <div class="blog-title">CS</div>
+            <div class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" style="padding:2rem 0">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;border-top:none">
+        <div class="footer-copy">© 2025 NexusVault Inc.</div>
+        <div style="display:flex;gap:1.5rem">
+          <a href="blog.html" style="font-size:0.85rem;color:var(--text-muted)">← Back to Blog</a>
+          <a href="products.html" style="font-size:0.85rem;color:var(--text-muted)">Store</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Reading progress bar
+    const progressBar = document.getElementById('reading-progress');
+    if (progressBar) {
+      window.addEventListener('scroll', () => {
+        const doc = document.documentElement;
+        const scrollTop = doc.scrollTop || document.body.scrollTop;
+        const scrollHeight = doc.scrollHeight - doc.clientHeight;
+        const progress = scrollHeight > 0 ? scrollTop / scrollHeight : 0;
+        progressBar.style.transform = `scaleX(${progress})`;
+      }, { passive: true });
+    }
+  </script>
+<script src="js/static-data.js"></script>
+<script src="js/static-runtime.js"></script>
+<script src="js/nexus-enhancements.js"></script>
+</body>
+</html>

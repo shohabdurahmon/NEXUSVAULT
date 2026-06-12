@@ -1,0 +1,5 @@
+
+/* Download button/static download feedback polish */
+.btn-success[download]{cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;}
+.product-footer .btn-success[download]{min-width:120px;}
+.download-note{font-family:var(--font-mono);font-size:.72rem;color:var(--text-muted);margin-top:.35rem;}

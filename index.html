@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusVault — The Ultimate Gaming Marketplace</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Home-specific */
+    /* Light home hero refresh */
+    .hero-section {
+      min-height: 780px;
+      background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 52%, #f8f4ff 100%);
+    }
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      right: -110px;
+      top: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,.16), rgba(37,99,235,.06) 48%, transparent 72%);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+    .hero-bg-img {
+      opacity: .10;
+      filter: saturate(.72) brightness(1.28) contrast(.82);
+      transform: scale(1.03);
+    }
+    .hero-bg-overlay {
+      background:
+        linear-gradient(90deg, rgba(248,251,255,.98) 0%, rgba(248,251,255,.93) 42%, rgba(238,244,255,.68) 70%, rgba(248,244,255,.78) 100%),
+        radial-gradient(circle at 78% 35%, rgba(124,58,237,.14), transparent 38%);
+    }
+    .hero-scan-line { opacity: .12; }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-content { max-width: 720px; }
+    .hero-badge {
+      color: #2563eb;
+      background: rgba(255,255,255,.78);
+      border-color: rgba(37,99,235,.18);
+      box-shadow: 0 10px 30px rgba(37,99,235,.08);
+      backdrop-filter: blur(12px);
+    }
+    .hero-title { color: #111827; text-shadow: none; }
+    .hero-title .line-glow {
+      background: linear-gradient(100deg, #2563eb 0%, #4f46e5 48%, #9333ea 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub { color: #5b6477; font-size: 1.08rem; }
+    .hero-stats {
+      border-top-color: rgba(37,99,235,.12);
+      background: rgba(255,255,255,.48);
+      border-radius: 18px;
+      padding: 1.25rem 1.4rem;
+      gap: 2rem;
+      box-shadow: 0 16px 40px rgba(30,64,175,.06);
+      backdrop-filter: blur(12px);
+    }
+    .hero-stat-num { color: #172033; }
+    .hero-stat-num span { color: #4f46e5; }
+    .hero-stat-label { color: #7b8497; }
+    .hero-art {
+      position: relative;
+      min-height: 520px;
+      display: grid;
+      place-items: center;
+    }
+    .hero-showcase {
+      width: min(100%, 480px);
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(37,99,235,.13);
+      border-radius: 32px;
+      padding: 16px;
+      box-shadow: 0 35px 90px rgba(55,65,150,.20);
+      backdrop-filter: blur(18px);
+      transform: rotate(2deg);
+      animation: heroFloat 6s ease-in-out infinite;
+    }
+    .hero-showcase-img {
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+      border-radius: 23px;
+      background: linear-gradient(135deg,#dbeafe,#ede9fe);
+    }
+    .hero-showcase-img img { width:100%; height:100%; object-fit:cover; filter:saturate(.95) brightness(1.05); }
+    .hero-showcase-img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 45%,rgba(15,23,42,.48)); }
+    .hero-showcase-body { padding: 1.15rem .35rem .35rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .showcase-kicker { font-family:var(--font-mono); color:#6366f1; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; }
+    .showcase-title { color:#111827; font-family:var(--font-display); font-size:1.35rem; font-weight:700; }
+    .showcase-pill { padding:.55rem .8rem; border-radius:12px; color:#fff; background:linear-gradient(135deg,#2563eb,#7c3aed); font-family:var(--font-mono); font-size:.75rem; white-space:nowrap; }
+    .float-chip {
+      position:absolute;
+      display:flex;
+      align-items:center;
+      gap:.65rem;
+      background:rgba(255,255,255,.9);
+      border:1px solid rgba(37,99,235,.12);
+      border-radius:16px;
+      padding:.8rem 1rem;
+      box-shadow:0 16px 42px rgba(30,64,175,.14);
+      backdrop-filter:blur(12px);
+      color:#172033;
+      font-weight:600;
+      animation:chipFloat 5s ease-in-out infinite;
+    }
+    .float-chip i { color:#4f46e5; }
+    .chip-one { left:-18px; top:74px; }
+    .chip-two { right:-12px; bottom:78px; animation-delay:-2s; }
+    @keyframes heroFloat { 0%,100%{transform:rotate(2deg) translateY(0)} 50%{transform:rotate(-.5deg) translateY(-14px)} }
+    @keyframes chipFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    .featured-strip { background:rgba(255,255,255,.84); border-color:rgba(37,99,235,.10); box-shadow:0 10px 30px rgba(30,64,175,.05); }
+    .strip-item { color:#667085; }
+    .strip-item i { color:#4f46e5; }
+    .categories-strip { background:linear-gradient(180deg,#f7f9ff 0%,#eef3ff 100%); }
+    .cat-item { box-shadow:0 12px 30px rgba(44,62,110,.07); }
+    .cat-item:hover { box-shadow:0 20px 50px rgba(44,62,110,.14); }
+    @media (max-width: 1050px) {
+      .hero-layout { grid-template-columns:1fr; gap:2rem; padding:4.5rem 0 3rem; }
+      .hero-art { min-height:430px; }
+      .hero-showcase { width:min(92%,520px); }
+    }
+    @media (max-width: 640px) {
+      .hero-section { min-height:auto; }
+      .hero-layout { padding:3.2rem 0 2rem; }
+      .hero-title { font-size:clamp(2.7rem,15vw,4rem); }
+      .hero-stats { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+      .hero-art { min-height:360px; }
+      .hero-showcase-img { height:230px; }
+      .chip-one { left:0; top:30px; }
+      .chip-two { right:0; bottom:30px; }
+    }
+
+    .hero-section { min-height: 100vh; }
+    .categories-strip { padding: 4rem 0; background: var(--bg-deep); border-top: 1px solid var(--border-subtle); }
+    .cat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+    .cat-item {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 1.5rem 1rem; text-align: center; transition: var(--transition-smooth); cursor: pointer;
+    }
+    .cat-item:hover { border-color: var(--border-glow); transform: translateY(-4px); background: var(--bg-card-hover); box-shadow: 0 10px 40px rgba(0,0,0,0.3), 0 0 20px rgba(0,229,255,0.08); }
+    .cat-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+    .cat-name { font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.06em; text-transform: uppercase; }
+    .cat-count { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .testimonial-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 2rem; transition: var(--transition-smooth); }
+    .testimonial-card:hover { border-color: var(--border-glow); transform: translateY(-3px); }
+    .test-stars { color: var(--accent-gold); font-size: 0.9rem; margin-bottom: 1rem; }
+    .test-text { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem; font-style: italic; }
+    .test-author { display: flex; align-items: center; gap: 0.75rem; }
+    .test-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-violet), var(--accent-cyan)); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; color: #fff; font-size: 0.9rem; flex-shrink: 0; }
+    .test-name { font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; color: var(--text-bright); }
+    .test-role { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); }
+
+    .newsletter-band { background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(0,229,255,0.08)); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 3.5rem; text-align: center; position: relative; overflow: hidden; }
+    .newsletter-band::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300e5ff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+    .newsletter-form { display: flex; gap: 0.75rem; max-width: 480px; margin: 1.5rem auto 0; }
+    .newsletter-form input { flex: 1; }
+
+    @media (max-width: 900px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } .testimonial-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } .newsletter-form { flex-direction: column; } }
+  </style>
+  <link rel="stylesheet" href="css/enhancements.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="20,2 38,10 38,30 20,38 2,30 2,10" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+            <polygon points="20,8 32,14 32,26 20,32 8,26 8,14" fill="rgba(0,229,255,0.08)" stroke="#7c3aed" stroke-width="1"/>
+            <circle cx="20" cy="20" r="4" fill="#00e5ff"/>
+            <line x1="20" y1="8" x2="20" y2="14" stroke="#00e5ff" stroke-width="1.5"/>
+            <line x1="20" y1="26" x2="20" y2="32" stroke="#00e5ff" stroke-width="1.5"/>
+            <line x1="8" y1="14" x2="13" y2="17" stroke="#7c3aed" stroke-width="1.5"/>
+            <line x1="32" y1="14" x2="27" y2="17" stroke="#7c3aed" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="logo-text"><span>NEXUS</span><span>VAULT</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="products.html" class="nav-link">Store</a>
+        <a href="wishlist.html" class="nav-link"><i class="fas fa-heart" style="color:#ff4081"></i> Wishlist</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost btn-sm">Chiqish</a>
+        <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav-mobile">
+    <a href="index.html" class="nav-link active">Home</a>
+    <a href="products.html" class="nav-link">Store</a>
+    <a href="wishlist.html" class="nav-link"><i class="fas fa-heart" style="color:#ff4081"></i> Wishlist</a>
+    <a href="blog.html" class="nav-link">Blog</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Chiqish</a>
+      <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+    </div>
+  </div>
+
+  
+
+  <!-- Hero -->
+  <section class="hero hero-section">
+    <div class="hero-bg">
+      <img class="hero-bg-img" src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=1600&q=80" alt="hero bg">
+      <div class="hero-bg-overlay"></div>
+      <div class="hero-scan-line"></div>
+    </div>
+    <div class="container" style="position:relative;z-index:1;width:100%;">
+      <div class="hero-layout">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Live Marketplace · 12,400+ Games
+        </div>
+        <h1 class="hero-title">
+          The Next Level of<br>
+          <span class="line-glow" data-typing="Game Trading,Digital Gaming,Vault Access,Your Universe"></span>
+        </h1>
+        <p class="hero-sub">
+          Discover, buy, and trade premium games at unbeatable prices. Join over 2 million gamers who trust NexusVault for their digital library.
+        </p>
+        <div class="hero-cta">
+          <a href="products.html" class="btn btn-primary btn-xl">
+            <i class="fas fa-store"></i> Explore Store
+          </a>
+          <a href="register.html" class="btn btn-outline btn-xl">
+            <i class="fas fa-user-plus"></i> Create New Account
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">12<span>K+</span></div>
+            <div class="hero-stat-label">Games</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">2.1<span>M</span></div>
+            <div class="hero-stat-label">Players</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">99<span>%</span></div>
+            <div class="hero-stat-label">Uptime</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">4.9<span>★</span></div>
+            <div class="hero-stat-label">Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="float-chip chip-one"><i class="fas fa-wand-magic-sparkles"></i> AI Game Finder</div>
+        <div class="hero-showcase">
+          <div class="hero-showcase-img">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200&q=85" alt="Gaming setup">
+          </div>
+          <div class="hero-showcase-body">
+            <div>
+              <div class="showcase-kicker">Recommended for you</div>
+              <div class="showcase-title">Your next adventure awaits</div>
+            </div>
+            <div class="showcase-pill">98% match</div>
+          </div>
+        </div>
+        <div class="float-chip chip-two"><i class="fas fa-microchip"></i> PC Compatible</div>
+      </div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="featured-strip">
+    <div class="strip-track">
+      <div class="strip-item"><i class="fas fa-shield-alt"></i> Secure Payments</div>
+      <div class="strip-item"><i class="fas fa-bolt"></i> Instant Delivery</div>
+      <div class="strip-item"><i class="fas fa-headset"></i> 24/7 Support</div>
+      <div class="strip-item"><i class="fas fa-medal"></i> 2M+ Happy Gamers</div>
+      <div class="strip-item"><i class="fas fa-lock"></i> Encrypted Keys</div>
+      <div class="strip-item"><i class="fas fa-undo"></i> Refund Guarantee</div>
+      <div class="strip-item"><i class="fas fa-tags"></i> Daily Deals</div>
+      <div class="strip-item"><i class="fas fa-globe"></i> Global Access</div>
+      <!-- duplicate for seamless loop -->
+      <div class="strip-item"><i class="fas fa-shield-alt"></i> Secure Payments</div>
+      <div class="strip-item"><i class="fas fa-bolt"></i> Instant Delivery</div>
+      <div class="strip-item"><i class="fas fa-headset"></i> 24/7 Support</div>
+      <div class="strip-item"><i class="fas fa-medal"></i> 2M+ Happy Gamers</div>
+      <div class="strip-item"><i class="fas fa-lock"></i> Encrypted Keys</div>
+      <div class="strip-item"><i class="fas fa-undo"></i> Refund Guarantee</div>
+      <div class="strip-item"><i class="fas fa-tags"></i> Daily Deals</div>
+      <div class="strip-item"><i class="fas fa-globe"></i> Global Access</div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <section class="categories-strip">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag"><i class="fas fa-gamepad"></i> Browse Categories</div>
+        <h2 class="section-title">Find Your <em>Genre</em></h2>
+      </div>
+      <div class="cat-grid">
+        <a href="products.html" class="cat-item fade-in fade-in-delay-1">
+          <div class="cat-icon" style="color:#00e5ff">⚔️</div>
+          <div class="cat-name">RPG</div>
+          <div class="cat-count">1,240 games</div>
+        </a>
+        <a href="products.html" class="cat-item fade-in fade-in-delay-2">
+          <div class="cat-icon">🎯</div>
+          <div class="cat-name">FPS</div>
+          <div class="cat-count">980 games</div>
+        </a>
+        <a href="products.html" class="cat-item fade-in fade-in-delay-3">
+          <div class="cat-icon">🏎️</div>
+          <div class="cat-name">Racing</div>
+          <div class="cat-count">460 games</div>
+        </a>
+        <a href="products.html" class="cat-item fade-in fade-in-delay-4">
+          <div class="cat-icon">🧩</div>
+          <div class="cat-name">Puzzle</div>
+          <div class="cat-count">720 games</div>
+        </a>
+        <a href="products.html" class="cat-item fade-in fade-in-delay-5">
+          <div class="cat-icon">🏟️</div>
+          <div class="cat-name">Sports</div>
+          <div class="cat-count">310 games</div>
+        </a>
+        <a href="products.html" class="cat-item fade-in">
+          <div class="cat-icon">🌌</div>
+          <div class="cat-name">Sci-Fi</div>
+          <div class="cat-count">540 games</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag"><i class="fas fa-fire"></i> Hot Right Now</div>
+        <h2 class="section-title">Featured <em>Games</em></h2>
+        <p class="section-sub">Handpicked titles loved by our community — from AAA blockbusters to indie gems.</p>
+      </div>
+<div class="products-grid">
+
+  <div class="product-card fade-in" data-genre="rpg"><a href="product_detail_10.html" class="product-link"><div class="product-img-wrap"><img src="media/products/aeolis.png" alt="Aeolis Tournament Demo"><span class="product-badge badge-hot">🔥 Hot</span></div><div class="product-body"><div class="product-genre">Beyond Fun Studio</div><div class="product-name">Aeolis Tournament Demo</div><div class="product-desc">To‘liq ma’lumot olish uchun rasm ustiga bosing</div></div></a><div class="product-footer"><a class="btn btn-success" href="media/games/aeolis-tournament-demo-package.zip" download onclick="return StaticNexus.trackDownload(10, 'Aeolis Tournament Demo')">⬇ Download</a><div class="product-rating">⭐ 8</div></div></div>
+<div class="product-card fade-in" data-genre="rpg"><a href="product_detail_9.html" class="product-link"><div class="product-img-wrap"><img src="media/products/myth_landers.jpg" alt="Myth Landers"><span class="product-badge badge-hot">🔥 Hot</span></div><div class="product-body"><div class="product-genre">Indie Developer</div><div class="product-name">Myth Landers</div><div class="product-desc">To‘liq ma’lumot olish uchun rasm ustiga bosing</div></div></a><div class="product-footer"><a class="btn btn-success" href="media/games/myth-landers-demo-package.zip" download onclick="return StaticNexus.trackDownload(9, 'Myth Landers')">⬇ Download</a><div class="product-rating">⭐ 7</div></div></div>
+<div class="product-card fade-in" data-genre="rpg"><a href="product_detail_8.html" class="product-link"><div class="product-img-wrap"><img src="media/products/ballf.avif" alt="Ballf Demo"><span class="product-badge badge-hot">🔥 Hot</span></div><div class="product-body"><div class="product-genre">Indie Developer</div><div class="product-name">Ballf Demo</div><div class="product-desc">To‘liq ma’lumot olish uchun rasm ustiga bosing</div></div></a><div class="product-footer"><a class="btn btn-success" href="media/games/ballf-demo-package.zip" download onclick="return StaticNexus.trackDownload(8, 'Ballf Demo')">⬇ Download</a><div class="product-rating">⭐ 7</div></div></div>
+
+</div>
+      <div class="text-center mt-4">
+        <a href="products.html" class="btn btn-outline btn-lg">
+          View All Games <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" style="background:var(--bg-deep);">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag"><i class="fas fa-comments"></i> Community</div>
+        <h2 class="section-title">Loved by <em>Gamers</em></h2>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card fade-in fade-in-delay-1">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-text">"NexusVault changed how I buy games. Instant keys, zero issues. Best platform I've ever used — period."</p>
+          <div class="test-author">
+            <div class="test-avatar">AX</div>
+            <div>
+              <div class="test-name">Alex Mercer</div>
+              <div class="test-role">Pro Gamer · Level 94</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in fade-in-delay-2">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-text">"The UI is absolutely gorgeous and the prices are unreal. Got 3 AAA titles for under $30 last week!"</p>
+          <div class="test-author">
+            <div class="test-avatar" style="background:linear-gradient(135deg,#f0127a,#7c3aed)">ZK</div>
+            <div>
+              <div class="test-name">Zara Kim</div>
+              <div class="test-role">Streamer · 120k followers</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in fade-in-delay-3">
+          <div class="test-stars">★★★★★</div>
+          <p class="test-text">"Customer support resolved my issue in 4 minutes. No other marketplace comes close to this level of care."</p>
+          <div class="test-author">
+            <div class="test-avatar" style="background:linear-gradient(135deg,#ffc740,#ff6600)">MR</div>
+            <div>
+              <div class="test-name">Marco Reyes</div>
+              <div class="test-role">Indie Dev · 8 titles published</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Blog -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-tag"><i class="fas fa-newspaper"></i> Latest News</div>
+        <h2 class="section-title">From the <em>Vault Blog</em></h2>
+      </div>
+      <div class="blog-grid">
+      <a href="blog_detail_1.html" class="card blog-card fade-in"><div class="blog-img-wrap"><img src="media/blog/b706eff22f1e4874143ede3547a2a35a.webp" alt="CS" loading="lazy"><div class="blog-category">News</div></div><div class="blog-body"><div class="blog-meta"><span><i class="far fa-calendar-alt"></i> Jun 02, 2026</span><span><i class="far fa-clock"></i> 4 min read</span></div><div class="blog-title">CS</div><p class="blog-excerpt">juda zor oyin</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="newsletter-band fade-in">
+        <div class="section-tag" style="margin:0 auto 1rem;width:fit-content"><i class="fas fa-envelope"></i> Newsletter</div>
+        <h2 class="section-title">Get Deals Before <em>Anyone Else</em></h2>
+        <p class="section-sub">Join 800,000+ subscribers who get exclusive deals, early access, and gaming news every week.</p>
+        <form class="newsletter-form" onsubmit="return false;">
+          <input class="form-control" type="email" placeholder="Enter your email address..." style="min-width:0">
+          <button type="submit" class="btn btn-primary btn-md">Subscribe <i class="fas fa-arrow-right"></i></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="display:inline-flex">
+            <div class="logo-icon" style="width:32px;height:32px">
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="20,2 38,10 38,30 20,38 2,30 2,10" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+                <circle cx="20" cy="20" r="4" fill="#00e5ff"/>
+              </svg>
+            </div>
+            <div class="logo-text" style="font-size:1.2rem"><span>NEXUS</span><span>VAULT</span></div>
+          </a>
+          <p>The premium gaming marketplace for the next generation of players. Secure, fast, and always fair.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-discord"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitch"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Marketplace</div>
+          <div class="footer-links">
+            <a href="products.html">All Games</a>
+            <a href="products.html">New Releases</a>
+            <a href="products.html">Top Sellers</a>
+            <a href="products.html">On Sale</a>
+            <a href="products.html">Pre-Orders</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <div class="footer-links">
+            <a href="contact.html">Contact Us</a>
+            <a href="blog.html">Blog</a>
+            <a href="#">Press Kit</a>
+            <a href="#">Careers</a>
+            <a href="#">Partners</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Support</div>
+          <div class="footer-links">
+            <a href="#">Help Center</a>
+            <a href="#">Refund Policy</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Bug Reports</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2025 NexusVault Inc. · All rights reserved</div>
+        <div class="footer-badges">
+          <span class="footer-badge">🔒 SSL Secured</span>
+          <span class="footer-badge">💳 PCI Compliant</span>
+          <span class="footer-badge">⚡ 99.9% Uptime</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+<script src="js/static-data.js"></script>
+<script src="js/static-runtime.js"></script>
+<script src="js/nexus-enhancements.js"></script>
+</body>
+</html>

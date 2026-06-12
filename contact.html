@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — NexusVault</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .faq-item {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      margin-bottom: 0.75rem;
+    }
+    .faq-item:hover { border-color: var(--border-glow); }
+    .faq-question {
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background: var(--bg-card);
+      transition: var(--transition-smooth);
+      user-select: none;
+    }
+    .faq-question:hover { color: var(--accent-cyan); }
+    .faq-question i { color: var(--accent-cyan); transition: transform var(--transition-smooth); flex-shrink: 0; }
+    .faq-item.open .faq-question i { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      background: rgba(0,229,255,0.02);
+      border-top: 0px solid var(--border-subtle);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      padding: 1.1rem 1.25rem;
+      border-top-width: 1px;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .support-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      text-align: center;
+      transition: var(--transition-smooth);
+      cursor: pointer;
+    }
+    .support-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.3), 0 0 20px rgba(0,229,255,0.06);
+    }
+    .support-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .support-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      margin-bottom: 0.4rem;
+    }
+    .support-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 640px) { .support-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .support-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <link rel="stylesheet" href="css/enhancements.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="20,2 38,10 38,30 20,38 2,30 2,10" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+            <polygon points="20,8 32,14 32,26 20,32 8,26 8,14" fill="rgba(0,229,255,0.08)" stroke="#7c3aed" stroke-width="1"/>
+            <circle cx="20" cy="20" r="4" fill="#00e5ff"/>
+            <line x1="20" y1="8" x2="20" y2="14" stroke="#00e5ff" stroke-width="1.5"/>
+            <line x1="20" y1="26" x2="20" y2="32" stroke="#00e5ff" stroke-width="1.5"/>
+            <line x1="8" y1="14" x2="13" y2="17" stroke="#7c3aed" stroke-width="1.5"/>
+            <line x1="32" y1="14" x2="27" y2="17" stroke="#7c3aed" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="logo-text"><span>NEXUS</span><span>VAULT</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Store</a>
+        <a href="wishlist.html" class="nav-link"><i class="fas fa-heart" style="color:#ff4081"></i> Wishlist</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost btn-sm">Chiqish</a>
+        <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav-mobile">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="products.html" class="nav-link">Store</a>
+    <a href="wishlist.html" class="nav-link"><i class="fas fa-heart" style="color:#ff4081"></i> Wishlist</a>
+    <a href="blog.html" class="nav-link">Blog</a>
+    <a href="contact.html" class="nav-link active">Contact</a>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Chiqish</a>
+      <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+    </div>
+  </div>
+
+  <!-- Page Header -->
+  <div class="page-top">
+    <div class="container">
+      <div class="section-tag" style="margin:0 auto 0.75rem;width:fit-content"><i class="fas fa-headset"></i> Get In Touch</div>
+      <h1 class="section-title" style="text-align:center">How Can We <em>Help You?</em></h1>
+      <p class="section-sub" style="text-align:center;margin:0.5rem auto 0">Our team is available 24/7. Typical response time: under 2 hours.</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:2.5rem">
+    <div class="container">
+
+      <!-- Support Options -->
+      <div class="support-grid fade-in">
+        <div class="support-card" onclick="showToast('Opening live chat...','info')">
+          <span class="support-icon">💬</span>
+          <div class="support-title">Live Chat</div>
+          <div class="support-sub">Get instant answers from our support team. Available 24/7 with ~3 min wait time.</div>
+          <div style="margin-top:0.75rem">
+            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-green)"><i class="fas fa-circle" style="font-size:0.5rem"></i> Online Now</span>
+          </div>
+        </div>
+        <div class="support-card" onclick="showToast('Opening Discord server...','info')">
+          <span class="support-icon">🎮</span>
+          <div class="support-title">Discord Community</div>
+          <div class="support-sub">Join 180,000 gamers. Get help, find groups, and stay updated on deals and drops.</div>
+          <div style="margin-top:0.75rem">
+            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-cyan)"><i class="fab fa-discord"></i> nexusvault.gg/discord</span>
+          </div>
+        </div>
+        <div class="support-card" onclick="showToast('Opening Help Center...','info')">
+          <span class="support-icon">📚</span>
+          <div class="support-title">Help Center</div>
+          <div class="support-sub">Browse 400+ articles covering orders, refunds, keys, and account management.</div>
+          <div style="margin-top:0.75rem">
+            <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted)">help.nexusvault.gg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form + Info -->
+      <div class="contact-grid fade-in">
+        <!-- Info -->
+        <div class="contact-info">
+          <div>
+            <h2 class="section-title" style="font-size:1.6rem;text-align:left;margin-bottom:0.5rem">Send Us a <em>Message</em></h2>
+            <p style="color:var(--text-secondary);font-size:0.9rem;line-height:1.7">Fill out the form and we'll get back to you within 24 hours. For urgent issues, use Live Chat.</p>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="contact-label">Email Support</div>
+              <div class="contact-value">support@nexusvaultauth.gg</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.2rem">Response within 24h</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-shield-alt"></i></div>
+            <div>
+              <div class="contact-label">Trust & Safety</div>
+              <div class="contact-value">trust@nexusvaultauth.gg</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.2rem">For abuse & fraud reports</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-briefcase"></i></div>
+            <div>
+              <div class="contact-label">Business & Partnerships</div>
+              <div class="contact-value">partners@nexusvaultauth.gg</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.2rem">Publishers & developers</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="contact-label">Headquarters</div>
+              <div class="contact-value">Tashkent, Olmazor tumani</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.2rem">Uzbekistan</div>
+            </div>
+          </div>
+
+          <!-- Status Badge -->
+          <div style="background:rgba(0,255,135,0.06);border:1px solid rgba(0,255,135,0.2);border-radius:var(--radius-md);padding:1rem 1.25rem;display:flex;align-items:center;gap:0.75rem">
+            <span style="width:10px;height:10px;background:var(--accent-green);border-radius:50%;box-shadow:0 0 8px var(--accent-green);animation:pulse 2s infinite;flex-shrink:0"></span>
+            <div>
+              <div style="font-family:var(--font-display);font-size:0.85rem;font-weight:700;color:var(--accent-green)">All Systems Operational</div>
+              <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted)">Last checked: 2 minutes ago</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="form-wrap fade-in">
+          <form id="contact-form" action="contact.html" method="post">
+              
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+              <div class="form-group">
+                <label class="form-label">First Name</label>
+                <div class="input-group">
+                  <input type="text" name="first_name" class="form-control" placeholder="John" required>
+                  <span class="input-icon"><i class="fas fa-user"></i></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name</label>
+                <div class="input-group">
+                  <input type="text" name="last_name" class="form-control" placeholder="Doe" required>
+                  <span class="input-icon"><i class="fas fa-user"></i></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <div class="input-group">
+                <input type="email" name="email" class="form-control" placeholder="your@gmail.com" required>
+                <span class="input-icon"><i class="fas fa-envelope"></i></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Phone Number <span style="color:var(--text-muted);font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+              <div class="input-group">
+                <input type="text" name="phone_number" class="form-control" placeholder="+998912345678">
+                <span class="input-icon"><i class="fas fa-hashtag"></i></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea
+                class="form-control"
+                name="message"
+                rows="5"
+                placeholder="Describe your issue or question in detail. The more context you provide, the faster we can help..."
+                style="resize:vertical;min-height:120px"
+                required
+              ></textarea>
+            </div>
+
+            <div style="margin-bottom:1.25rem">
+              <label style="display:flex;align-items:flex-start;gap:0.6rem;cursor:pointer;font-size:0.85rem;color:var(--text-secondary);line-height:1.5">
+                <input type="checkbox" style="accent-color:var(--accent-cyan);margin-top:3px;flex-shrink:0">
+                I agree to NexusVault's <a href="#" style="color:var(--accent-cyan)">Privacy Policy</a> regarding data handling.
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-full">
+              Send Message <i class="fas fa-paper-plane"></i>
+            </button>
+
+            <p style="text-align:center;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);margin-top:1rem">
+              <i class="fas fa-lock" style="color:var(--accent-cyan)"></i> Your data is encrypted and never shared with third parties.
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="divider"></div>
+      <div class="section-header fade-in">
+        <div class="section-tag"><i class="fas fa-question-circle"></i> FAQ</div>
+        <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+      </div>
+      <div style="max-width:800px;margin:0 auto" class="fade-in">
+        <div class="faq-item">
+          <div class="faq-question">How quickly do I receive my game key after purchase? <i class="fas fa-plus"></i></div>
+          <div class="faq-answer">All digital game keys are delivered instantly to your account email and dashboard. In rare cases (fraud checks), delivery may take up to 15 minutes. If you haven't received your key after 30 minutes, contact our support team.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">What is your refund policy? <i class="fas fa-plus"></i></div>
+          <div class="faq-answer">We offer a 14-day refund guarantee for any game key that hasn't been activated. Once a key is activated on Steam or another platform, it cannot be refunded. To request a refund, use this contact form and select "Refund Request."</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Are your game keys legal and legitimate? <i class="fas fa-plus"></i></div>
+          <div class="faq-answer">Absolutely. NexusVault only sources keys directly from publishers, authorized distributors, and verified resellers. Every key undergoes fraud and validity checks before being listed. We have zero tolerance for fraudulent inventory.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Which payment methods do you accept? <i class="fas fa-plus"></i></div>
+          <div class="faq-answer">We accept Visa, MasterCard, American Express, PayPal, Apple Pay, Google Pay, and cryptocurrency (Bitcoin, Ethereum). All transactions are processed through PCI-compliant payment gateways with full encryption.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Can I sell my games on NexusVault? <i class="fas fa-plus"></i></div>
+          <div class="faq-answer">NexusVault is a curated marketplace for verified sellers. If you're a publisher, developer, or authorized reseller interested in listing your games, contact us at partners@nexusvault.gg with details about your catalog.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Do you offer regional pricing? <i class="fas fa-plus"></i></div>
+          <div class="faq-answer">Yes! NexusVault supports regional pricing for 60+ countries. Prices automatically adjust based on your location. Some promotions may only be available in specific regions due to publisher restrictions.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="display:inline-flex">
+            <div class="logo-icon" style="width:32px;height:32px">
+              <svg viewBox="0 0 40 40" fill="none"><polygon points="20,2 38,10 38,30 20,38 2,30 2,10" fill="none" stroke="#00e5ff" stroke-width="1.5"/><circle cx="20" cy="20" r="4" fill="#00e5ff"/></svg>
+            </div>
+            <div class="logo-text" style="font-size:1.2rem"><span>NEXUS</span><span>VAULT</span></div>
+          </a>
+          <p>The premium gaming marketplace for the next generation of players.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-discord"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Marketplace</div>
+          <div class="footer-links">
+            <a href="products.html">All Games</a>
+            <a href="products.html">New Releases</a>
+            <a href="products.html">Top Sellers</a>
+            <a href="products.html">On Sale</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <div class="footer-links">
+            <a href="contact.html">Contact Us</a>
+            <a href="blog.html">Blog</a>
+            <a href="#">Careers</a>
+            <a href="#">Press Kit</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Legal</div>
+          <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+            <a href="#">Refund Policy</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2025 NexusVault Inc. · All rights reserved</div>
+        <div class="footer-badges">
+          <span class="footer-badge">🔒 SSL Secured</span>
+          <span class="footer-badge">💳 PCI Compliant</span>
+          <span class="footer-badge">⚡ 99.9% Uptime</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        const isOpen = item.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+        // Toggle clicked
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+  </script>
+<script src="js/static-data.js"></script>
+<script src="js/static-runtime.js"></script>
+<script src="js/nexus-enhancements.js"></script>
+</body>
+</html>

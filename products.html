@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Store — NexusVault</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .store-layout { display: grid; grid-template-columns: 260px 1fr; gap: 2rem; align-items: start; }
+    .store-sidebar { position: sticky; top: calc(var(--nav-h) + 1rem); background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; }
+    .filter-section { margin-bottom: 1.75rem; }
+    .filter-title { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-subtle); }
+    .filter-options { display: flex; flex-direction: column; gap: 0.4rem; }
+    .filter-check { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; color: var(--text-secondary); cursor: pointer; padding: 0.3rem 0; transition: var(--transition-smooth); }
+    .filter-check:hover { color: var(--accent-cyan); }
+    .filter-check input { accent-color: var(--accent-cyan); }
+    .store-main {}
+    .store-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; gap: 1rem; flex-wrap: wrap; }
+    .search-wrap { position: relative; flex: 1; min-width: 200px; max-width: 360px; }
+    .search-wrap .search-input { padding-left: 2.8rem; width: 100%; }
+    .search-wrap i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+    .store-count { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; }
+    .genre-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .filter-btn { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 100px; background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); cursor: pointer; transition: var(--transition-smooth); }
+    .filter-btn:hover { border-color: var(--border-glow); color: var(--accent-cyan); }
+    .filter-btn.active { background: rgba(0,229,255,0.1); border-color: var(--accent-cyan); color: var(--accent-cyan); box-shadow: var(--glow-cyan); }
+
+    /* Vault AI Chat */
+    .vault-ai-panel { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem; }
+    .vault-ai-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .vault-ai-icon { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-violet), var(--accent-cyan)); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .vault-ai-title { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; color: var(--text-bright); }
+    .vault-ai-sub { font-size: 0.75rem; color: var(--text-muted); }
+    .ai-search-wrap { display: flex; gap: 0.5rem; }
+    .ai-search-input { flex: 1; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.6rem 1rem; color: var(--text-primary); font-size: 0.9rem; }
+    .ai-search-input:focus { outline: none; border-color: var(--accent-cyan); box-shadow: 0 0 0 2px rgba(0,229,255,0.1); }
+    .ai-tags-row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.75rem; min-height: 28px; }
+    .ai-tag { background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.3); color: var(--accent-cyan); font-size: 0.72rem; font-family: var(--font-mono); padding: 0.2rem 0.65rem; border-radius: 100px; }
+    .ai-loading { display: none; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--text-muted); }
+    .ai-loading.show { display: flex; }
+    .ai-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-cyan); animation: ai-pulse 1.2s ease infinite; }
+    .ai-dot:nth-child(2) { animation-delay: 0.2s; }
+    .ai-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes ai-pulse { 0%,80%,100%{opacity:0.2;transform:scale(0.8)} 40%{opacity:1;transform:scale(1)} }
+
+    /* Product card extras */
+    .product-badge-row { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+    .badge-verified { background: rgba(0,200,83,0.15); border: 1px solid rgba(0,200,83,0.3); color: #00c853; font-size: 0.65rem; padding: 0.15rem 0.5rem; border-radius: 100px; font-family: var(--font-mono); }
+    .badge-tag { background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.25); color: var(--accent-violet); font-size: 0.65rem; padding: 0.15rem 0.5rem; border-radius: 100px; font-family: var(--font-mono); }
+    .vault-score-badge { display: flex; align-items: center; gap: 0.3rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-gold); }
+    .product-meta-row { display: flex; align-items: center; justify-content: space-between; margin-top: 0.4rem; }
+    .download-count { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
+
+    /* Wishlist heart */
+    .wishlist-btn { background: none; border: none; cursor: pointer; font-size: 1.1rem; padding: 0.3rem; color: var(--text-muted); transition: 0.2s; line-height: 1; }
+    .wishlist-btn.active, .wishlist-btn:hover { color: #ff4081; }
+    .wishlist-btn.active i { font-weight: 900; }
+
+    @media (max-width: 900px) { .store-layout { grid-template-columns: 1fr; } .store-sidebar { display: none; } }
+  </style>
+  <link rel="stylesheet" href="css/enhancements.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orb bg-orb-1"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="20,2 38,10 38,30 20,38 2,30 2,10" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+            <polygon points="20,8 32,14 32,26 20,32 8,26 8,14" fill="rgba(0,229,255,0.08)" stroke="#7c3aed" stroke-width="1"/>
+            <circle cx="20" cy="20" r="4" fill="#00e5ff"/>
+            <line x1="20" y1="8" x2="20" y2="14" stroke="#00e5ff" stroke-width="1.5"/>
+            <line x1="20" y1="26" x2="20" y2="32" stroke="#00e5ff" stroke-width="1.5"/>
+            <line x1="8" y1="14" x2="13" y2="17" stroke="#7c3aed" stroke-width="1.5"/>
+            <line x1="32" y1="14" x2="27" y2="17" stroke="#7c3aed" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="logo-text"><span>NEXUS</span><span>VAULT</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link active">Store</a>
+        <a href="wishlist.html" class="nav-link"><i class="fas fa-heart" style="color:#ff4081"></i> Wishlist</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost btn-sm">Chiqish</a>
+        <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav-mobile">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="products.html" class="nav-link active">Store</a>
+    <a href="wishlist.html" class="nav-link"><i class="fas fa-heart" style="color:#ff4081"></i> Wishlist</a>
+    <a href="blog.html" class="nav-link">Blog</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Chiqish</a>
+      <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+    </div>
+  </div>
+
+  <!-- Page Header -->
+  <div class="page-top">
+    <div class="container">
+      <div class="section-tag" style="margin:0 auto 0.75rem;width:fit-content"><i class="fas fa-store"></i> Game Store</div>
+      <h1 class="section-title" style="text-align:center">Browse <em>All</em> Games</h1>
+      <p class="section-sub" style="text-align:center;margin:0.5rem auto 0">Every genre, every platform — your next obsession awaits.</p>
+    </div>
+  </div>
+
+  <!-- Store Content -->
+  <section class="section" style="padding-top:2.5rem">
+    <div class="container">
+      <div class="ai-hub fade-in">
+        <div class="ai-card light-pulse">
+          <div class="ai-card-head">
+            <div>
+              <div class="ai-card-icon"><i class="fas fa-microchip"></i></div>
+              <h3>My PC Profile</h3>
+              <p class="section-sub" style="font-size:.82rem;margin:.25rem 0 1rem">Bir marta kiriting — har bir o'yin sizning kompyuteringizga mosligi bo'yicha baholanadi.</p>
+            </div>
+            <span class="ai-tag">AI READY</span>
+          </div>
+          <div class="profile-grid">
+            <input id="pcRam" type="number" min="1" value="8" placeholder="RAM (GB)">
+            <input id="pcStorage" type="number" min="1" value="50" placeholder="Bo'sh disk (GB)">
+            <input id="pcCpu" value="" placeholder="CPU: Core i5 / Ryzen 5">
+            <input id="pcGpu" value="" placeholder="GPU: GTX 1650 / Intel UHD">
+          </div>
+          <button class="btn btn-primary btn-sm" style="margin-top:.85rem" onclick="savePcProfile()"><i class="fas fa-save"></i> Profilni saqlash</button>
+          <span id="pcSaveStatus" class="ai-result-note"></span>
+        </div>
+        <div class="ai-card">
+          <div class="ai-card-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+          <h3>Shaxsiy tavsiyalar</h3>
+          <p class="section-sub" style="font-size:.82rem;margin:.25rem 0 .8rem">Ko'rgan, yuklagan va wishlistga qo'shgan o'yinlaringiz asosida avtomatik yangilanadi.</p>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <span class="ai-tag"><i class="fas fa-eye"></i> View history</span>
+            <span class="ai-tag"><i class="fas fa-heart"></i> Wishlist</span>
+            <span class="ai-tag"><i class="fas fa-desktop"></i> PC mosligi</span>
+          </div>
+          <a href="#personal-recommendations" class="btn btn-ghost btn-sm" style="margin-top:1rem">Tavsiyalarni ko'rish <i class="fas fa-arrow-down"></i></a>
+        </div>
+      </div>
+
+      
+      <div id="personal-recommendations" style="margin-bottom:2rem">
+        <div class="section-tag"><i class="fas fa-sparkles"></i> Siz uchun tanlandi</div>
+        <h2 class="section-title" style="font-size:1.65rem;margin:.5rem 0 1rem">Shaxsiy <em>tavsiyalar</em></h2>
+        <div class="recommendation-grid">
+          <a class="recommendation-card fade-in" href="product_detail_10.html"><img src="media/products/aeolis.png" alt="Aeolis Tournament Demo"><div class="recommendation-card-body"><strong>Aeolis Tournament Demo</strong><div class="product-meta-row"><span>⭐ 5.0/10</span><span>342 MB</span></div><div class="recommendation-reason"><i class="fas fa-brain"></i> PC profilingiz va reyting asosida</div></div></a>
+<a class="recommendation-card fade-in" href="product_detail_9.html"><img src="media/products/myth_landers.jpg" alt="Myth Landers"><div class="recommendation-card-body"><strong>Myth Landers</strong><div class="product-meta-row"><span>⭐ 4.5/10</span><span>87 MB</span></div><div class="recommendation-reason"><i class="fas fa-brain"></i> PC profilingiz va reyting asosida</div></div></a>
+<a class="recommendation-card fade-in" href="product_detail_8.html"><img src="media/products/ballf.avif" alt="Ballf Demo"><div class="recommendation-card-body"><strong>Ballf Demo</strong><div class="product-meta-row"><span>⭐ 4.5/10</span><span>107 MB</span></div><div class="recommendation-reason"><i class="fas fa-brain"></i> PC profilingiz va reyting asosida</div></div></a>
+<a class="recommendation-card fade-in" href="product_detail_7.html"><img src="media/products/buggyleague.webp" alt="Buggy League"><div class="recommendation-card-body"><strong>Buggy League</strong><div class="product-meta-row"><span>⭐ 4.5/10</span><span>79 MB</span></div><div class="recommendation-reason"><i class="fas fa-brain"></i> PC profilingiz va reyting asosida</div></div></a>
+<a class="recommendation-card fade-in" href="product_detail_6.html"><img src="media/products/pocket-bravery.webp" alt="Pocket Bravery Alpha"><div class="recommendation-card-body"><strong>Pocket Bravery Alpha</strong><div class="product-meta-row"><span>⭐ 5.0/10</span><span>59 MB</span></div><div class="recommendation-reason"><i class="fas fa-brain"></i> PC profilingiz va reyting asosida</div></div></a>
+<a class="recommendation-card fade-in" href="product_detail_5.html"><img src="media/products/toasterball.png" alt="Toasterball Demo"><div class="recommendation-card-body"><strong>Toasterball Demo</strong><div class="product-meta-row"><span>⭐ 5.0/10</span><span>28 MB</span></div><div class="recommendation-reason"><i class="fas fa-brain"></i> PC profilingiz va reyting asosida</div></div></a>
+        </div>
+      </div>
+      
+
+      <div class="store-layout">
+
+        <!-- Sidebar Filters -->
+        <aside class="store-sidebar fade-in">
+          <div class="filter-section">
+            <div class="filter-title">Genre</div>
+            <div class="filter-options">
+              <label class="filter-check" onclick="filterByTag('rpg')"><input type="checkbox"> RPG</label>
+              <label class="filter-check" onclick="filterByTag('fps')"><input type="checkbox"> FPS / Shooter</label>
+              <label class="filter-check" onclick="filterByTag('strategy')"><input type="checkbox"> Strategy</label>
+              <label class="filter-check" onclick="filterByTag('racing')"><input type="checkbox"> Racing</label>
+              <label class="filter-check" onclick="filterByTag('puzzle')"><input type="checkbox"> Puzzle</label>
+              <label class="filter-check" onclick="filterByTag('horror')"><input type="checkbox"> Horror</label>
+              <label class="filter-check" onclick="filterByTag('sports')"><input type="checkbox"> Sports</label>
+              <label class="filter-check" onclick="filterByTag('indie')"><input type="checkbox"> Indie</label>
+            </div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-title">Sort By</div>
+            <div class="filter-options">
+              <label class="filter-check"><input type="radio" name="sort" value="newest" onchange="applySort(this.value)" checked> Newest</label>
+              <label class="filter-check"><input type="radio" name="sort" value="rating_desc" onchange="applySort(this.value)"> Top Rated</label>
+              <label class="filter-check"><input type="radio" name="sort" value="downloads_desc" onchange="applySort(this.value)"> Most Downloaded</label>
+              <label class="filter-check"><input type="radio" name="sort" value="title_asc" onchange="applySort(this.value)"> A–Z</label>
+              <label class="filter-check"><input type="radio" name="sort" value="size_asc" onchange="applySort(this.value)"> Smallest Size</label>
+            </div>
+          </div>
+          <a href="wishlist.html" class="btn btn-ghost btn-md w-full" style="margin-top:0.5rem;text-align:center;display:block">
+            <i class="fas fa-heart" style="color:#ff4081"></i> My Wishlist
+          </a>
+        </aside>
+
+        <!-- Products Main -->
+        <div class="store-main">
+
+          <!-- Vault AI Search Panel -->
+          <div class="vault-ai-panel">
+            <div class="vault-ai-header">
+              <div class="vault-ai-icon">🤖</div>
+              <div>
+                <div class="vault-ai-title">Vault AI — Smart Search</div>
+                <div class="vault-ai-sub">Tabiiy til bilan o'yin qidiring</div>
+              </div>
+            </div>
+            <div class="ai-search-wrap">
+              <input class="ai-search-input" id="aiSearchInput" type="text"
+                placeholder="Masalan: qo'rqinchli, kam joy oladigan o'yin kerak...">
+              <button class="btn btn-primary btn-sm" onclick="doAiSearch()">
+                <i class="fas fa-wand-magic-sparkles"></i> Search
+              </button>
+            </div>
+            <div class="ai-tags-row" id="aiTagsRow"></div>
+            <div class="ai-loading" id="aiLoading">
+              <div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div>
+              <span>AI tahlil qilmoqda...</span>
+            </div>
+          </div>
+
+          <!-- Regular Search + Sort topbar -->
+          <div class="store-topbar">
+            <form method="GET" action="" class="search-wrap" id="searchForm">
+              <i class="fas fa-search"></i>
+              <input class="form-control search-input" type="text" name="q"
+                value="" placeholder="Search games..."
+                oninput="document.getElementById('searchForm').submit()">
+              <input type="hidden" name="sort" value="">
+            </form>
+            <div class="store-count">
+              Showing <strong style="color:var(--text-primary)">10</strong> games
+            </div>
+          </div>
+
+          <!-- Genre quick filters -->
+          <div class="genre-filters">
+            <button class="filter-btn active" onclick="window.location='products.html'">All</button>
+            <button class="filter-btn active" onclick="filterByTag('rpg')">RPG</button>
+            <button class="filter-btn active" onclick="filterByTag('fps')">FPS</button>
+            <button class="filter-btn active" onclick="filterByTag('horror')">Horror</button>
+            <button class="filter-btn active" onclick="filterByTag('indie')">Indie</button>
+            <button class="filter-btn active" onclick="filterByTag('strategy')">Strategy</button>
+          </div>
+
+          <!-- AI search results -->
+          <div id="aiResultsSection" style="display:none">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+              <div style="font-family:var(--font-display);font-size:0.85rem;color:var(--accent-cyan)">
+                <i class="fas fa-wand-magic-sparkles"></i> AI natijalar
+              </div>
+              <button onclick="clearAiResults()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:0.8rem">
+                × Yopish
+              </button>
+            </div>
+            <div class="products-grid" id="aiResultsGrid"></div>
+            <div class="divider" style="margin:2rem 0"></div>
+          </div>
+
+          <!-- Regular products grid -->
+          <div class="products-grid" id="mainProductsGrid">
+<div class="product-card fade-in" data-title="aeolis tournament demo" data-author="beyond fun studio" data-tags="party multiplayer tournament mini-games demo" data-size="342.3" data-rating="8" data-downloads="0" data-created="2026-06-09 05:59:33.500583">
+              <a href="product_detail_10.html" class="product-link">
+                <div class="product-img-wrap">
+                  <img src="media/products/aeolis.png" alt="Aeolis Tournament Demo">
+                  <span class="product-badge badge-hot" style="position:absolute;top:0.5rem;left:0.5rem">✅ Verified</span>
+                </div>
+                <div class="product-body">
+                  <div class="product-badge-row"><span class="badge-tag">party</span><span class="badge-tag">multiplayer</span><span class="badge-tag">tournament</span><span class="badge-verified"><i class="fas fa-check-circle"></i></span></div>
+                  <div class="product-genre">Beyond Fun Studio</div>
+                  <div class="product-name">Aeolis Tournament Demo</div>
+                  <div class="product-meta-row"><span>⭐ <span>5.0/10</span></span><span><i class="fas fa-download"></i> <span data-download-count="10">0</span></span></div><div class="product-size"><i class="fas fa-hdd"></i> 342 MB</div>
+                </div>
+              </a>
+              <div class="product-footer"><a href="media/games/aeolis-tournament-demo-package.zip" class="btn btn-success" download onclick="return StaticNexus.trackDownload(10, 'Aeolis Tournament Demo')">⬇ Download</a><button class="wishlist-btn" id="wl-10" onclick="StaticNexus.toggleWishlist(10)" title="Wishlist"><i class="far fa-heart"></i></button></div>
+            </div>
+<div class="product-card fade-in" data-title="myth landers" data-author="indie developer" data-tags="adventure fantasy indie demo" data-size="87.3" data-rating="7" data-downloads="0" data-created="2026-06-09 05:59:33.498528">
+              <a href="product_detail_9.html" class="product-link">
+                <div class="product-img-wrap">
+                  <img src="media/products/myth_landers.jpg" alt="Myth Landers">
+                  <span class="product-badge badge-hot" style="position:absolute;top:0.5rem;left:0.5rem">✅ Verified</span>
+                </div>
+                <div class="product-body">
+                  <div class="product-badge-row"><span class="badge-tag">adventure</span><span class="badge-tag">fantasy</span><span class="badge-tag">indie</span><span class="badge-verified"><i class="fas fa-check-circle"></i></span></div>
+                  <div class="product-genre">Indie Developer</div>
+                  <div class="product-name">Myth Landers</div>
+                  <div class="product-meta-row"><span>⭐ <span>4.5/10</span></span><span><i class="fas fa-download"></i> <span data-download-count="9">0</span></span></div><div class="product-size"><i class="fas fa-hdd"></i> 87 MB</div>
+                </div>
+              </a>
+              <div class="product-footer"><a href="media/games/myth-landers-demo-package.zip" class="btn btn-success" download onclick="return StaticNexus.trackDownload(9, 'Myth Landers')">⬇ Download</a><button class="wishlist-btn" id="wl-9" onclick="StaticNexus.toggleWishlist(9)" title="Wishlist"><i class="far fa-heart"></i></button></div>
+            </div>
+<div class="product-card fade-in" data-title="ballf demo" data-author="indie developer" data-tags="sports ball demo indie windows" data-size="107.0" data-rating="7" data-downloads="0" data-created="2026-06-09 05:59:33.496567">
+              <a href="product_detail_8.html" class="product-link">
+                <div class="product-img-wrap">
+                  <img src="media/products/ballf.avif" alt="Ballf Demo">
+                  <span class="product-badge badge-hot" style="position:absolute;top:0.5rem;left:0.5rem">✅ Verified</span>
+                </div>
+                <div class="product-body">
+                  <div class="product-badge-row"><span class="badge-tag">sports</span><span class="badge-tag">ball</span><span class="badge-tag">demo</span><span class="badge-verified"><i class="fas fa-check-circle"></i></span></div>
+                  <div class="product-genre">Indie Developer</div>
+                  <div class="product-name">Ballf Demo</div>
+                  <div class="product-meta-row"><span>⭐ <span>4.5/10</span></span><span><i class="fas fa-download"></i> <span data-download-count="8">0</span></span></div><div class="product-size"><i class="fas fa-hdd"></i> 107 MB</div>
+                </div>
+              </a>
+              <div class="product-footer"><a href="media/games/ballf-demo-package.zip" class="btn btn-success" download onclick="return StaticNexus.trackDownload(8, 'Ballf Demo')">⬇ Download</a><button class="wishlist-btn" id="wl-8" onclick="StaticNexus.toggleWishlist(8)" title="Wishlist"><i class="far fa-heart"></i></button></div>
+            </div>
+<div class="product-card fade-in" data-title="buggy league" data-author="indie developer" data-tags="racing buggy sports multiplayer indie" data-size="79.0" data-rating="7" data-downloads="0" data-created="2026-06-09 05:59:33.494912">
+              <a href="product_detail_7.html" class="product-link">
+                <div class="product-img-wrap">
+                  <img src="media/products/buggyleague.webp" alt="Buggy League">
+                  <span class="product-badge badge-hot" style="position:absolute;top:0.5rem;left:0.5rem">✅ Verified</span>
+                </div>
+                <div class="product-body">
+                  <div class="product-badge-row"><span class="badge-tag">racing</span><span class="badge-tag">buggy</span><span class="badge-tag">sports</span><span class="badge-verified"><i class="fas fa-check-circle"></i></span></div>
+                  <div class="product-genre">Indie Developer</div>
+                  <div class="product-name">Buggy League</div>
+                  <div class="product-meta-row"><span>⭐ <span>4.5/10</span></span><span><i class="fas fa-download"></i> <span data-download-count="7">0</span></span></div><div class="product-size"><i class="fas fa-hdd"></i> 79 MB</div>
+                </div>
+              </a>
+              <div class="product-footer"><a href="media/games/buggy-league-demo-package.zip" class="btn btn-success" download onclick="return StaticNexus.trackDownload(7, 'Buggy League')">⬇ Download</a><button class="wishlist-btn" id="wl-7" onclick="StaticNexus.toggleWishlist(7)" title="Wishlist"><i class="far fa-heart"></i></button></div>
+            </div>
+<div class="product-card fade-in" data-title="pocket bravery alpha" data-author="statera studio" data-tags="fighting retro pixel alpha indie" data-size="58.7" data-rating="8" data-downloads="0" data-created="2026-06-09 05:59:33.492685">
+              <a href="product_detail_6.html" class="product-link">
+                <div class="product-img-wrap">
+                  <img src="media/products/pocket-bravery.webp" alt="Pocket Bravery Alpha">
+                  <span class="product-badge badge-hot" style="position:absolute;top:0.5rem;left:0.5rem">✅ Verified</span>
+                </div>
+                <div class="product-body">
+                  <div class="product-badge-row"><span class="badge-tag">fighting</span><span class="badge-tag">retro</span><span class="badge-tag">pixel</span><span class="badge-verified"><i class="fas fa-check-circle"></i></span></div>
+                  <div class="product-genre">Statera Studio</div>
+                  <div class="product-name">Pocket Bravery Alpha</div>
+                  <div class="product-meta-row"><span>⭐ <span>5.0/10</span></span><span><i class="fas fa-download"></i> <span data-download-count="6">0</span></span></div><div class="product-size"><i class="fas fa-hdd"></i> 59 MB</div>
+                </div>
+              </a>
+              <div class="product-footer"><a href="media/games/pocket-bravery-alpha-package.zip" class="btn btn-success" download onclick="return StaticNexus.trackDownload(6, 'Pocket Bravery Alpha')">⬇ Download</a><button class="wishlist-btn" id="wl-6" onclick="StaticNexus.toggleWishlist(6)" title="Wishlist"><i class="far fa-heart"></i></button></div>
+            </div>
+<div class="product-card fade-in" data-title="toasterball demo" data-author="les crafteurs" data-tags="sports physics multiplayer indie demo" data-size="28.2" data-rating="8" data-downloads="0" data-created="2026-06-09 05:59:33.490960">
+              <a href="product_detail_5.html" class="product-link">
+                <div class="product-img-wrap">
+                  <img src="media/products/toasterball.png" alt="Toasterball Demo">
+                  <span class="product-badge badge-hot" style="position:absolute;top:0.5rem;left:0.5rem">✅ Verified</span>
+                </div>
+                <div class="product-body">
+                  <div class="product-badge-row"><span class="badge-tag">sports</span><span class="badge-tag">physics</span><span class="badge-tag">multiplayer</span><span class="badge-verified"><i class="fas fa-check-circle"></i></span></div>
+                  <div class="product-genre">Les Crafteurs</div>
+                  <div class="product-name">Toasterball Demo</div>
+                  <div class="product-meta-row"><span>⭐ <span>5.0/10</span></span><span><i class="fas fa-download"></i> <span data-download-count="5">0</span></span></div><div class="product-size"><i class="fas fa-hdd"></i> 28 MB</div>
+                </div>
+              </a>
+              <div class="product-footer"><a href="media/games/toasterball-demo-package.zip" class="btn btn-success" download onclick="return StaticNexus.trackDownload(5, 'Toasterball Demo')">⬇ Download</a><button class="wishlist-btn" id="wl-5" onclick="StaticNexus.toggleWishlist(5)" title="Wishlist"><i class="far fa-heart"></i></button></div>
+            </div>
+<div class="product-card fade-in" data-title="ultimate reality demo" data-author="indie developer" data-tags="indie demo action windows" data-size="24.3" data-rating="7" data-downloads="0" data-created="2026-06-09 05:59:33.488649">
+              <a href="product_detail_4.html" class="product-link">
+                <div class="product-img-wrap">
+                  <img src="media/products/ultimate-reality-demo.png" alt="Ultimate Reality Demo">
+                  <span class="product-badge badge-hot" style="position:absolute;top:0.5rem;left:0.5rem">✅ Verified</span>
+                </div>
+                <div class="product-body">
+                  <div class="product-badge-row"><span class="badge-tag">indie</span><span class="badge-tag">demo</span><span class="badge-tag">action</span><span class="badge-verified"><i class="fas fa-check-circle"></i></span></div>
+                  <div class="product-genre">Indie Developer</div>
+                  <div class="product-name">Ultimate Reality Demo</div>
+                  <div class="product-meta-row"><span>⭐ <span>4.5/10</span></span><span><i class="fas fa-download"></i> <span data-download-count="4">0</span></span></div><div class="product-size"><i class="fas fa-hdd"></i> 24 MB</div>
+                </div>
+              </a>
+              <div class="product-footer"><a href="media/games/ultimate-reality-demo-package.zip" class="btn btn-success" download onclick="return StaticNexus.trackDownload(4, 'Ultimate Reality Demo')">⬇ Download</a><button class="wishlist-btn" id="wl-4" onclick="StaticNexus.toggleWishlist(4)" title="Wishlist"><i class="far fa-heart"></i></button></div>
+            </div>
+<div class="product-card fade-in" data-title="arizona rp launcher" data-author="arizona rp" data-tags="gta samp roleplay multiplayer launcher" data-size="186.0" data-rating="8" data-downloads="0" data-created="2026-06-09 05:59:33.486685">
+              <a href="product_detail_3.html" class="product-link">
+                <div class="product-img-wrap">
+                  <img src="media/products/arizona.png" alt="Arizona RP Launcher">
+                  <span class="product-badge badge-hot" style="position:absolute;top:0.5rem;left:0.5rem">✅ Verified</span>
+                </div>
+                <div class="product-body">
+                  <div class="product-badge-row"><span class="badge-tag">gta</span><span class="badge-tag">samp</span><span class="badge-tag">roleplay</span><span class="badge-verified"><i class="fas fa-check-circle"></i></span></div>
+                  <div class="product-genre">Arizona RP</div>
+                  <div class="product-name">Arizona RP Launcher</div>
+                  <div class="product-meta-row"><span>⭐ <span>5.0/10</span></span><span><i class="fas fa-download"></i> <span data-download-count="3">0</span></span></div><div class="product-size"><i class="fas fa-hdd"></i> 186 MB</div>
+                </div>
+              </a>
+              <div class="product-footer"><a href="media/games/arizona-rp-launcher-demo-package.zip" class="btn btn-success" download onclick="return StaticNexus.trackDownload(3, 'Arizona RP Launcher')">⬇ Download</a><button class="wishlist-btn" id="wl-3" onclick="StaticNexus.toggleWishlist(3)" title="Wishlist"><i class="far fa-heart"></i></button></div>
+            </div>
+<div class="product-card fade-in" data-title="minecraft (tlauncher)" data-author="tlauncher / mojang" data-tags="minecraft sandbox survival launcher" data-size="25.4" data-rating="8" data-downloads="0" data-created="2026-06-09 05:59:33.483693">
+              <a href="product_detail_2.html" class="product-link">
+                <div class="product-img-wrap">
+                  <img src="media/products/minecraft.jpg" alt="Minecraft (TLauncher)">
+                  <span class="product-badge badge-hot" style="position:absolute;top:0.5rem;left:0.5rem">✅ Verified</span>
+                </div>
+                <div class="product-body">
+                  <div class="product-badge-row"><span class="badge-tag">minecraft</span><span class="badge-tag">sandbox</span><span class="badge-tag">survival</span><span class="badge-verified"><i class="fas fa-check-circle"></i></span></div>
+                  <div class="product-genre">TLauncher / Mojang</div>
+                  <div class="product-name">Minecraft (TLauncher)</div>
+                  <div class="product-meta-row"><span>⭐ <span>5.0/10</span></span><span><i class="fas fa-download"></i> <span data-download-count="2">0</span></span></div><div class="product-size"><i class="fas fa-hdd"></i> 25 MB</div>
+                </div>
+              </a>
+              <div class="product-footer"><a href="media/games/minecraft-tlauncher-demo-package.zip" class="btn btn-success" download onclick="return StaticNexus.trackDownload(2, 'Minecraft (TLauncher)')">⬇ Download</a><button class="wishlist-btn" id="wl-2" onclick="StaticNexus.toggleWishlist(2)" title="Wishlist"><i class="far fa-heart"></i></button></div>
+            </div>
+<div class="product-card fade-in" data-title="cs 1.6" data-author="valve" data-tags="fps shooter multiplayer classic" data-size="268.0" data-rating="9" data-downloads="3" data-created="2026-06-02 04:42:37.766484">
+              <a href="product_detail_1.html" class="product-link">
+                <div class="product-img-wrap">
+                  <img src="media/products/Counter-Strike_Box_1.jpg" alt="CS 1.6">
+                  <span class="product-badge badge-hot" style="position:absolute;top:0.5rem;left:0.5rem">✅ Verified</span>
+                </div>
+                <div class="product-body">
+                  <div class="product-badge-row"><span class="badge-tag">fps</span><span class="badge-tag">shooter</span><span class="badge-tag">multiplayer</span><span class="badge-verified"><i class="fas fa-check-circle"></i></span></div>
+                  <div class="product-genre">Valve</div>
+                  <div class="product-name">CS 1.6</div>
+                  <div class="product-meta-row"><span>⭐ <span>5.5/10</span></span><span><i class="fas fa-download"></i> <span data-download-count="1">3</span></span></div><div class="product-size"><i class="fas fa-hdd"></i> 268 MB</div>
+                </div>
+              </a>
+              <div class="product-footer"><a href="media/games/cs-1.6-demo-package.zip" class="btn btn-success" download onclick="return StaticNexus.trackDownload(1, 'CS 1.6')">⬇ Download</a><button class="wishlist-btn" id="wl-1" onclick="StaticNexus.toggleWishlist(1)" title="Wishlist"><i class="far fa-heart"></i></button></div>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          
+          <div style="display:flex;justify-content:center;gap:0.5rem;margin-top:2rem">
+            
+              <a href="?page=&q="
+                 class="btn btn-ghost btn-sm">← Prev</a>
+            
+            <span style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-muted);padding:0.5rem 0.75rem">
+               / 
+            </span>
+            
+              <a href="?page=&q="
+                 class="btn btn-primary btn-sm">Next →</a>
+            
+          </div>
+          
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;border-top:none">
+        <div class="footer-copy">© 2025 NexusVault Inc. · All rights reserved</div>
+        <div style="display:flex;gap:1.5rem">
+          <a href="index.html" style="font-size:0.85rem;color:var(--text-muted)">Home</a>
+          <a href="blog.html" style="font-size:0.85rem;color:var(--text-muted)">Blog</a>
+          <a href="contact.html" style="font-size:0.85rem;color:var(--text-muted)">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const CSRF = 'static-token';
+
+    // Filter by tag
+    function filterByTag(tag) {
+      const url = new URL(window.location);
+      url.searchParams.set('tag', tag);
+      window.location = url.toString();
+    }
+
+    // Apply sort
+    function applySort(sort) {
+      const url = new URL(window.location);
+      url.searchParams.set('sort', sort);
+      window.location = url.toString();
+    }
+
+    // Track download
+    function trackDownload(productId) {
+      fetch(`/download/${productId}/count/`, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': CSRF, 'Content-Type': 'application/json' }
+      }).catch(() => {});
+    }
+
+    // Wishlist toggle
+    async function toggleWishlist(productId) {
+      const btn = document.getElementById('wl-' + productId);
+      try {
+        const res = await fetch(`/wishlist/toggle/${productId}/`, {
+          method: 'POST',
+          headers: { 'X-CSRFToken': CSRF, 'Content-Type': 'application/json' }
+        });
+        const data = await res.json();
+        if (data.success) {
+          const icon = btn.querySelector('i');
+          if (data.action === 'added') {
+            btn.classList.add('active');
+            icon.className = 'fas fa-heart';
+            if (typeof showToast === 'function') showToast('Wishlistga qo\'shildi ❤️', 'success');
+          } else {
+            btn.classList.remove('active');
+            icon.className = 'far fa-heart';
+            if (typeof showToast === 'function') showToast('Wishlistdan o\'chirildi', 'info');
+          }
+        }
+      } catch(e) {
+        console.error(e);
+      }
+    }
+
+    // AI Search
+    async function doAiSearch() {
+      const query = document.getElementById('aiSearchInput').value.trim();
+      if (!query) return;
+
+      document.getElementById('aiLoading').classList.add('show');
+      document.getElementById('aiTagsRow').innerHTML = '';
+      document.getElementById('aiResultsSection').style.display = 'none';
+
+      try {
+        const res = await fetch('/api/ai-search/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-CSRFToken': CSRF },
+          body: JSON.stringify({ query })
+        });
+        const data = await res.json();
+        document.getElementById('aiLoading').classList.remove('show');
+
+        if (data.success) {
+          // Show extracted tags
+          const tagsRow = document.getElementById('aiTagsRow');
+          if (data.tags && data.tags.length) {
+            tagsRow.innerHTML = data.tags.map(t =>
+              `<span class="ai-tag">#${t}</span>`
+            ).join('');
+          }
+
+          // Show results
+          const grid = document.getElementById('aiResultsGrid');
+          if (data.products && data.products.length) {
+            grid.innerHTML = data.products.map(p => `
+              <div class="product-card fade-in">
+                <a href="${p.url}" class="product-link">
+                  <div class="product-img-wrap">
+                    ${p.img ? `<img src="${p.img}" alt="${p.title}">` : '<div style="height:160px;background:var(--bg-elevated);display:flex;align-items:center;justify-content:center;color:var(--text-muted)"><i class="fas fa-gamepad fa-2x"></i></div>'}
+                    ${p.has_file ? '<span class="product-badge badge-hot">🔥 Hot</span>' : ''}
+                  </div>
+                  <div class="product-body">
+                    <div class="product-badge-row">
+                      ${p.tags.slice(0,3).map(t => `<span class="badge-tag">${t}</span>`).join('')}
+                    </div>
+                    <div class="product-genre">${p.author}</div>
+                    <div class="product-name">${p.title}</div>
+                    <div class="product-meta-row">
+                      <div class="vault-score-badge">⭐ <span>${p.vault_score}/10</span></div>
+                      <div class="download-count"><i class="fas fa-download"></i> ${p.download_count}</div>
+                    </div>
+                  </div>
+                </a>
+                <div class="product-footer">
+                  ${p.has_file
+                    ? `<a href="${p.url}" class="btn btn-success" onclick="trackDownload(${p.id})">⬇ Download</a>`
+                    : `<span class="btn btn-success disabled-btn">No File</span>`}
+                </div>
+              </div>
+            `).join('');
+            document.getElementById('aiResultsSection').style.display = 'block';
+          } else {
+            grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-muted)">Natija topilmadi. Boshqa so\'z bilan urinib ko\'ring.</div>';
+            document.getElementById('aiResultsSection').style.display = 'block';
+          }
+        }
+      } catch(e) {
+        document.getElementById('aiLoading').classList.remove('show');
+        console.error(e);
+      }
+    }
+
+    function clearAiResults() {
+      document.getElementById('aiResultsSection').style.display = 'none';
+      document.getElementById('aiSearchInput').value = '';
+      document.getElementById('aiTagsRow').innerHTML = '';
+    }
+
+    async function savePcProfile() {
+      const status = document.getElementById('pcSaveStatus');
+      status.textContent = 'Saqlanmoqda...';
+      try {
+        const res = await fetch('/api/pc-profile/', {
+          method: 'POST', headers: {'Content-Type':'application/json','X-CSRFToken':CSRF},
+          body: JSON.stringify({ram:pcRam.value, storage:pcStorage.value, cpu:pcCpu.value, gpu:pcGpu.value})
+        });
+        const data = await res.json();
+        status.textContent = data.success ? '✓ Profil saqlandi. Tavsiyalar yangilanadi.' : (data.error || 'Xatolik');
+        if (data.success && typeof showToast === 'function') showToast('Kompyuter profilingiz saqlandi', 'success');
+      } catch(e) { status.textContent = 'Ulanishda xatolik'; }
+    }
+
+    // Enter key for AI search
+    document.getElementById('aiSearchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') doAiSearch();
+    });
+  </script>
+<script src="js/static-data.js"></script>
+<script src="js/static-runtime.js"></script>
+<script src="js/nexus-enhancements.js"></script>
+</body>
+</html>

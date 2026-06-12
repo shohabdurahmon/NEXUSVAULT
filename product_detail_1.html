@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS 1.6 — NexusVault</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .review-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem; }
+    .review-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+    .review-user { display: flex; align-items: center; gap: 0.7rem; }
+    .review-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-violet), var(--accent-cyan)); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; color: #fff; }
+    .review-name { font-weight: 600; font-size: 0.9rem; color: var(--text-bright); }
+    .review-date { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); }
+    .review-stars { color: var(--accent-gold); font-size: 0.85rem; }
+    .review-text { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; }
+    .reviews-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media(max-width:640px) { .reviews-grid { grid-template-columns: 1fr; } }
+
+    /* Vault Score */
+    .vault-score-panel { background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(0,229,255,0.08)); border: 1px solid rgba(124,58,237,0.3); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1rem; }
+    .vault-score-big { font-family: var(--font-display); font-size: 2.5rem; font-weight: 900; color: var(--accent-gold); line-height: 1; }
+    .vault-score-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem; }
+    .vault-score-breakdown { display: flex; gap: 1rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    .vault-score-item { font-size: 0.75rem; color: var(--text-secondary); font-family: var(--font-mono); }
+
+    /* System check */
+    .sys-check-panel { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1rem; }
+    .sys-check-title { font-family: var(--font-display); font-weight: 700; margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-bright); display: flex; align-items: center; gap: 0.5rem; }
+    .sys-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .sys-input-wrap { display: flex; flex-direction: column; gap: 0.3rem; }
+    .sys-input-wrap label { font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono); }
+    .sys-input { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.5rem 0.75rem; color: var(--text-primary); font-size: 0.85rem; width: 100%; }
+    .sys-input:focus { outline: none; border-color: var(--accent-cyan); }
+    .sys-result { margin-top: 0.75rem; }
+    .sys-result-item { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border-subtle); font-size: 0.85rem; }
+    .sys-result-item:last-child { border-bottom: none; }
+    .sys-icon { font-size: 1rem; width: 20px; text-align: center; }
+    .sys-overall { padding: 0.75rem; border-radius: var(--radius-sm); margin-top: 0.75rem; font-weight: 600; font-size: 0.9rem; text-align: center; }
+    .sys-overall.compatible { background: rgba(0,200,83,0.12); color: #00c853; border: 1px solid rgba(0,200,83,0.3); }
+    .sys-overall.warning { background: rgba(255,167,38,0.12); color: #ffa726; border: 1px solid rgba(255,167,38,0.3); }
+    .sys-overall.incompatible { background: rgba(239,83,80,0.12); color: #ef5350; border: 1px solid rgba(239,83,80,0.3); }
+
+    /* Similar games */
+    .similar-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    @media(max-width:480px) { .similar-grid { grid-template-columns: 1fr; } .sys-form { grid-template-columns: 1fr; } }
+
+    /* Tags */
+    .tag-chip { display: inline-block; background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.25); color: var(--accent-violet); font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 100px; font-family: var(--font-mono); margin: 0.2rem; cursor: pointer; transition: 0.2s; }
+    .tag-chip:hover { background: rgba(124,58,237,0.25); }
+
+    .stat-row { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+    .stat-item { display: flex; flex-direction: column; gap: 0.15rem; }
+    .stat-val { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--text-bright); }
+    .stat-label { font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-mono); }
+  </style>
+  <link rel="stylesheet" href="css/enhancements.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orb bg-orb-1" style="opacity:0.06"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="20,2 38,10 38,30 20,38 2,30 2,10" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+            <polygon points="20,8 32,14 32,26 20,32 8,26 8,14" fill="rgba(0,229,255,0.08)" stroke="#7c3aed" stroke-width="1"/>
+            <circle cx="20" cy="20" r="4" fill="#00e5ff"/>
+            <line x1="20" y1="8" x2="20" y2="14" stroke="#00e5ff" stroke-width="1.5"/>
+            <line x1="20" y1="26" x2="20" y2="32" stroke="#00e5ff" stroke-width="1.5"/>
+            <line x1="8" y1="14" x2="13" y2="17" stroke="#7c3aed" stroke-width="1.5"/>
+            <line x1="32" y1="14" x2="27" y2="17" stroke="#7c3aed" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="logo-text"><span>NEXUS</span><span>VAULT</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link active">Store</a>
+        <a href="wishlist.html" class="nav-link"><i class="fas fa-heart" style="color:#ff4081"></i> Wishlist</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost btn-sm">Chiqish</a>
+        <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav-mobile">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="products.html" class="nav-link active">Store</a>
+    <a href="wishlist.html" class="nav-link"><i class="fas fa-heart" style="color:#ff4081"></i> Wishlist</a>
+    <a href="blog.html" class="nav-link">Blog</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Chiqish</a>
+      <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:calc(var(--nav-h) + 2.5rem)">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.82rem;color:var(--text-muted);margin-bottom:2rem;font-family:var(--font-mono)">
+        <a href="index.html" style="color:var(--text-muted)">Home</a>
+        <i class="fas fa-chevron-right" style="font-size:0.65rem"></i>
+        <a href="products.html" style="color:var(--text-muted)">Store</a>
+        <i class="fas fa-chevron-right" style="font-size:0.65rem"></i>
+        <span style="color:var(--text-primary)">CS 1.6</span>
+      </div>
+
+      <div class="product-detail-grid fade-in">
+        <!-- Left: Images + Vault AI + System check -->
+        <div>
+          <div class="product-detail-img">
+            
+              <img id="main-product-img" src="media/products/Counter-Strike_Box_1.jpg" alt="CS 1.6">
+            
+              <img id="main-product-img" src="https://via.placeholder.com/800x600" alt="No image">
+            
+          </div>
+          <div class="product-screenshots">
+            
+              <img src="media/products/Counter-Strike_Box_1.jpg" alt="Thumbnail">
+            
+          </div>
+
+          <!-- Vault Score -->
+          <div class="vault-score-panel" style="margin-top:1.25rem">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between">
+              <div>
+                <div style="font-size:0.72rem;color:var(--text-muted);font-family:var(--font-mono);margin-bottom:0.25rem">VAULT SCORE</div>
+                <div class="vault-score-big">5.5<span style="font-size:1.2rem;color:var(--text-muted)">/10</span></div>
+              </div>
+              <div style="font-size:1.5rem">🏆</div>
+            </div>
+            <div class="vault-score-breakdown">
+              <div class="vault-score-item"><i class="fas fa-star" style="color:var(--accent-gold)"></i> Rating: 9</div>
+              <div class="vault-score-item"><i class="fas fa-download" style="color:var(--accent-cyan)"></i> Downloads: 3</div>
+              <div class="vault-score-item"><i class="fas fa-check-circle" style="color:#00c853"></i> Verified +1.0</div>
+            </div>
+          </div>
+
+          <!-- System Requirements Check -->
+          <div class="sys-check-panel">
+            <div class="sys-check-title">
+              <i class="fas fa-microchip" style="color:var(--accent-cyan)"></i>
+              PC Moslik Tekshiruvi
+            </div>
+            <div class="sys-form">
+              <div class="sys-input-wrap">
+                <label>RAM (GB)</label>
+                <input class="sys-input" id="sc-ram" type="number" placeholder="4" min="1" max="128">
+              </div>
+              <div class="sys-input-wrap">
+                <label>Storage (GB)</label>
+                <input class="sys-input" id="sc-storage" type="number" placeholder="20" min="1">
+              </div>
+              <div class="sys-input-wrap">
+                <label>GPU</label>
+                <input class="sys-input" id="sc-gpu" type="text" placeholder="Intel HD / GTX 1050">
+              </div>
+              <div class="sys-input-wrap">
+                <label>CPU</label>
+                <input class="sys-input" id="sc-cpu" type="text" placeholder="i3 / i5 / Ryzen 5">
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm w-full" onclick="checkSystem()">
+              <i class="fas fa-search"></i> Mosligini tekshir
+            </button>
+            <div id="sysCheckResult" class="sys-result" style="display:none"></div>
+          </div>
+        </div>
+
+        <!-- Right: Info -->
+        <div class="product-detail-info">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;flex-wrap:wrap">
+              
+                <span class="product-badge badge-hot" style="position:static">✅ Verified</span>
+              
+                <span class="product-badge badge-hot" style="position:static">🔥 Hot</span>
+              
+              <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-green)"><i class="fas fa-check-circle"></i> In Stock</span>
+            </div>
+            <h1 class="product-detail-title">CS 1.6</h1>
+
+            <!-- Stats row -->
+            <div class="stat-row">
+              <div class="stat-item">
+                <div class="stat-val">9/10</div>
+                <div class="stat-label">⭐ Rating</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val">3</div>
+                <div class="stat-label">📥 Downloads</div>
+              </div>
+              
+              <div class="stat-item">
+                <div class="stat-val">268 MB</div>
+                <div class="stat-label">💾 Size</div>
+              </div>
+              
+              <div class="stat-item">
+                <div class="stat-val">5.5</div>
+                <div class="stat-label">🏆 Vault</div>
+              </div>
+            </div>
+
+            <div style="margin-top:0.75rem;font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted)">
+              <i class="fas fa-user"></i> Valve
+            </div>
+          </div>
+
+          <!-- Tags -->
+          
+          <div>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.4rem;font-family:var(--font-mono)">TAGS</div>
+            <a href="products.html?tag=fps" class="tag-chip">fps</a><a href="products.html?tag=shooter" class="tag-chip">shooter</a><a href="products.html?tag=multiplayer" class="tag-chip">multiplayer</a><a href="products.html?tag=classic" class="tag-chip">classic</a>
+          </div>
+          
+
+          <!-- System requirements info -->
+          <div style="background:var(--bg-elevated);border-radius:var(--radius-sm);padding:1rem">
+            <div style="font-size:0.75rem;color:var(--text-muted);font-family:var(--font-mono);margin-bottom:0.5rem">MINIMUM REQUIREMENTS</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem">
+              <div style="font-size:0.8rem;color:var(--text-secondary)">
+                <i class="fas fa-memory" style="color:var(--accent-cyan);width:16px"></i> RAM: 4GB+
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-secondary)">
+                <i class="fas fa-hdd" style="color:var(--accent-cyan);width:16px"></i> Storage: 1.0GB
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-secondary)">
+                <i class="fas fa-microchip" style="color:var(--accent-cyan);width:16px"></i> CPU: i3
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-secondary)">
+                <i class="fas fa-tv" style="color:var(--accent-cyan);width:16px"></i>
+                GPU: DedicatedIntegrated OK
+              </div>
+            </div>
+          </div>
+
+          <p style="color:var(--text-secondary);line-height:1.75;font-size:0.95rem">
+            Klassik jamoaviy FPS. Counter-Terrorist va Terrorist jamoalarida o‘ynang.
+          </p>
+
+          <div>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+              
+                <a href="media/games/cs-1.6-demo-package.zip" onclick="return StaticNexus.trackDownload(1, 'CS 1.6')" download class="btn btn-violet btn-lg"
+                   style="flex:1;min-width:160px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px">
+                  <i class="fas fa-download"></i> Download Game
+                </a>
+              
+
+              <!-- Wishlist button -->
+              <button class="btn btn-ghost btn-lg"
+                      id="wishlistBtn"
+                      onclick="toggleWishlist(1)"
+                      style="display:flex;align-items:center;gap:0.5rem">
+                <i class="far fa-heart" style="color:#ff4081"></i>
+                <span>Wishlist</span>
+              </button>
+            </div>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.75rem;display:flex;gap:1.5rem;font-family:var(--font-mono);flex-wrap:wrap">
+              <span><i class="fas fa-bolt" style="color:var(--accent-cyan)"></i> Instant delivery</span>
+              <span><i class="fas fa-shield-alt" style="color:var(--accent-cyan)"></i> Secure build</span>
+              <span><i class="fas fa-download" style="color:var(--accent-cyan)"></i> 3 marta yuklangan</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Similar Games -->
+      
+      <div class="divider"></div>
+      <h2 class="section-title" style="margin-bottom:1.5rem;font-size:1.5rem">O'xshash <em>O'yinlar</em></h2>
+      <div class="similar-grid">
+        <div class="product-card fade-in"><a href="product_detail_10.html" class="product-link"><div class="product-img-wrap"><img src="media/products/aeolis.png" alt="Aeolis Tournament Demo"></div><div class="product-body"><div class="product-genre">Beyond Fun Studio</div><div class="product-name">Aeolis Tournament Demo</div><div style="display:flex;justify-content:space-between;margin-top:0.4rem"><span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-gold)">⭐ 5.0/10</span><span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted)">0 downloads</span></div></div></a></div>
+<div class="product-card fade-in"><a href="product_detail_7.html" class="product-link"><div class="product-img-wrap"><img src="media/products/buggyleague.webp" alt="Buggy League"></div><div class="product-body"><div class="product-genre">Indie Developer</div><div class="product-name">Buggy League</div><div style="display:flex;justify-content:space-between;margin-top:0.4rem"><span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-gold)">⭐ 4.5/10</span><span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted)">0 downloads</span></div></div></a></div>
+<div class="product-card fade-in"><a href="product_detail_5.html" class="product-link"><div class="product-img-wrap"><img src="media/products/toasterball.png" alt="Toasterball Demo"></div><div class="product-body"><div class="product-genre">Les Crafteurs</div><div class="product-name">Toasterball Demo</div><div style="display:flex;justify-content:space-between;margin-top:0.4rem"><span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-gold)">⭐ 5.0/10</span><span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted)">0 downloads</span></div></div></a></div>
+<div class="product-card fade-in"><a href="product_detail_3.html" class="product-link"><div class="product-img-wrap"><img src="media/products/arizona.png" alt="Arizona RP Launcher"></div><div class="product-body"><div class="product-genre">Arizona RP</div><div class="product-name">Arizona RP Launcher</div><div style="display:flex;justify-content:space-between;margin-top:0.4rem"><span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-gold)">⭐ 5.0/10</span><span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted)">0 downloads</span></div></div></a></div>
+      </div>
+      
+
+    </div>
+  </section>
+
+  <footer class="footer" style="padding:2rem 0">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;border-top:none">
+        <div class="footer-copy">© 2025 NexusVault Inc.</div>
+        <div style="display:flex;gap:1.5rem">
+          <a href="products.html" style="font-size:0.85rem;color:var(--text-muted)">← Back to Store</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const CSRF = 'static-token';
+
+    function trackDownload(productId) { return window.StaticNexus ? window.StaticNexus.trackDownload(productId) : true; }
+
+    async function toggleWishlist(productId) {
+      const btn = document.getElementById('wishlistBtn');
+      try {
+        const res = await fetch(`/wishlist/toggle/${productId}/`, {
+          method: 'POST',
+          headers: { 'X-CSRFToken': CSRF, 'Content-Type': 'application/json' }
+        });
+        const data = await res.json();
+        if (data.success) {
+          const icon = btn.querySelector('i');
+          const span = btn.querySelector('span');
+          if (data.action === 'added') {
+            btn.className = btn.className.replace('btn-ghost', 'btn-primary');
+            icon.className = 'fas fa-heart';
+            icon.style.color = '#ff4081';
+            span.textContent = 'Wishlisted';
+            if (typeof showToast === 'function') showToast('Wishlistga qo\'shildi ❤️', 'success');
+          } else {
+            btn.className = btn.className.replace('btn-primary', 'btn-ghost');
+            icon.className = 'far fa-heart';
+            span.textContent = 'Wishlist';
+            if (typeof showToast === 'function') showToast('Wishlistdan o\'chirildi', 'info');
+          }
+        }
+      } catch(e) { console.error(e); }
+    }
+
+    async function checkSystem() {
+      const ram = parseFloat(document.getElementById('sc-ram').value) || 0;
+      const storage = parseFloat(document.getElementById('sc-storage').value) || 0;
+      const gpu = document.getElementById('sc-gpu').value;
+      const cpu = document.getElementById('sc-cpu').value;
+
+      if (!ram && !storage) {
+        if (typeof showToast === 'function') showToast('RAM va Storage kiriting', 'error');
+        return;
+      }
+
+      const resultDiv = document.getElementById('sysCheckResult');
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:0.5rem">Tekshirilmoqda...</div>';
+
+      try {
+        const res = await fetch('/api/system-check/1/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-CSRFToken': CSRF },
+          body: JSON.stringify({ ram, storage, gpu, cpu })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          const iconMap = { good: '✅', warning: '⚠️', error: '❌' };
+          const overallTextMap = {
+            compatible: '✅ Bu o\'yin sizda ishlaydi!',
+            warning: '⚠️ Past grafikada ishlashi mumkin',
+            incompatible: '❌ Tizim talablariga mos kelmaydi'
+          };
+          resultDiv.innerHTML = data.results.map(r =>
+            `<div class="sys-result-item">
+              <span class="sys-icon">${iconMap[r.status]}</span>
+              <span><strong>${r.item}:</strong> ${r.msg}</span>
+            </div>`
+          ).join('') +
+          `<div class="sys-overall ${data.overall}">${overallTextMap[data.overall]}</div>`;
+        }
+      } catch(e) {
+        resultDiv.innerHTML = '<div style="color:var(--text-muted)">Xatolik yuz berdi</div>';
+      }
+    }
+  </script>
+<script>window.PRODUCT_REQ={ram:4,storage:1.0,gpu:true};</script><script src="js/static-data.js"></script>
+<script src="js/static-runtime.js"></script>
+<script src="js/nexus-enhancements.js"></script>
+</body>
+</html>

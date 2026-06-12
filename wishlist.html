@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Wishlist — NexusVault</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .wishlist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+    .wishlist-empty { text-align: center; padding: 4rem 2rem; color: var(--text-muted); }
+    .wishlist-empty i { font-size: 3rem; margin-bottom: 1rem; display: block; color: var(--text-muted); }
+    .remove-btn { background: none; border: none; cursor: pointer; color: #ff4081; font-size: 0.85rem; padding: 0.3rem 0.5rem; transition: 0.2s; }
+    .remove-btn:hover { color: #ff1744; }
+    .vault-score-badge { display: flex; align-items: center; gap: 0.3rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-gold); }
+  </style>
+  <link rel="stylesheet" href="css/enhancements.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orb bg-orb-1"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="20,2 38,10 38,30 20,38 2,30 2,10" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+            <polygon points="20,8 32,14 32,26 20,32 8,26 8,14" fill="rgba(0,229,255,0.08)" stroke="#7c3aed" stroke-width="1"/>
+            <circle cx="20" cy="20" r="4" fill="#00e5ff"/>
+            <line x1="20" y1="8" x2="20" y2="14" stroke="#00e5ff" stroke-width="1.5"/>
+            <line x1="20" y1="26" x2="20" y2="32" stroke="#00e5ff" stroke-width="1.5"/>
+            <line x1="8" y1="14" x2="13" y2="17" stroke="#7c3aed" stroke-width="1.5"/>
+            <line x1="32" y1="14" x2="27" y2="17" stroke="#7c3aed" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="logo-text"><span>NEXUS</span><span>VAULT</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Store</a>
+        <a href="wishlist.html" class="nav-link active"><i class="fas fa-heart" style="color:#ff4081"></i> Wishlist</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost btn-sm">Chiqish</a>
+        <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav-mobile">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="products.html" class="nav-link">Store</a>
+    <a href="wishlist.html" class="nav-link active"><i class="fas fa-heart" style="color:#ff4081"></i> Wishlist</a>
+    <a href="blog.html" class="nav-link">Blog</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Chiqish</a>
+      <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Join Free</a>
+    </div>
+  </div>
+
+  <div class="page-top">
+    <div class="container">
+      <div class="section-tag" style="margin:0 auto 0.75rem;width:fit-content">
+        <i class="fas fa-heart" style="color:#ff4081"></i> My Wishlist
+      </div>
+      <h1 class="section-title" style="text-align:center">Saqlangan <em>O'yinlar</em></h1>
+      <p class="section-sub" style="text-align:center;margin:0.5rem auto 0">
+        3 ta o'yin wishlistingizda
+      </p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:2.5rem">
+    <div class="container">
+      
+      <div class="wishlist-grid">
+        <div class="product-card fade-in" id="wl-card-10"><a href="product_detail_10.html" class="product-link"><div class="product-img-wrap"><img src="media/products/aeolis.png" alt="Aeolis Tournament Demo"><span class="product-badge badge-hot">✅ Verified</span></div><div class="product-body"><div class="product-genre">Beyond Fun Studio</div><div class="product-name">Aeolis Tournament Demo</div><div class="product-meta-row"><div class="vault-score-badge">⭐ 5.0/10</div><span><i class="fas fa-download"></i> 0</span></div><div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);margin-top:0.5rem">Qo'shilgan: bugun</div></div></a><div class="product-footer"><a href="#" class="btn btn-success" download onclick="StaticNexus.trackDownload(10)">⬇ Download</a><button class="remove-btn" onclick="StaticNexus.removeWish(10)" title="O'chirish"><i class="fas fa-trash"></i></button></div></div>
+<div class="product-card fade-in" id="wl-card-9"><a href="product_detail_9.html" class="product-link"><div class="product-img-wrap"><img src="media/products/myth_landers.jpg" alt="Myth Landers"><span class="product-badge badge-hot">✅ Verified</span></div><div class="product-body"><div class="product-genre">Indie Developer</div><div class="product-name">Myth Landers</div><div class="product-meta-row"><div class="vault-score-badge">⭐ 4.5/10</div><span><i class="fas fa-download"></i> 0</span></div><div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);margin-top:0.5rem">Qo'shilgan: bugun</div></div></a><div class="product-footer"><a href="#" class="btn btn-success" download onclick="StaticNexus.trackDownload(9)">⬇ Download</a><button class="remove-btn" onclick="StaticNexus.removeWish(9)" title="O'chirish"><i class="fas fa-trash"></i></button></div></div>
+<div class="product-card fade-in" id="wl-card-8"><a href="product_detail_8.html" class="product-link"><div class="product-img-wrap"><img src="media/products/ballf.avif" alt="Ballf Demo"><span class="product-badge badge-hot">✅ Verified</span></div><div class="product-body"><div class="product-genre">Indie Developer</div><div class="product-name">Ballf Demo</div><div class="product-meta-row"><div class="vault-score-badge">⭐ 4.5/10</div><span><i class="fas fa-download"></i> 0</span></div><div style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);margin-top:0.5rem">Qo'shilgan: bugun</div></div></a><div class="product-footer"><a href="#" class="btn btn-success" download onclick="StaticNexus.trackDownload(8)">⬇ Download</a><button class="remove-btn" onclick="StaticNexus.removeWish(8)" title="O'chirish"><i class="fas fa-trash"></i></button></div></div>
+      </div>
+      
+      <div class="wishlist-empty">
+        <i class="far fa-heart"></i>
+        <h3 style="color:var(--text-secondary);margin-bottom:0.5rem">Wishlist bo'sh</h3>
+        <p>O'yinlarni wishlistga qo'shish uchun ♥ tugmasini bosing</p>
+        <a href="products.html" class="btn btn-primary btn-lg" style="margin-top:1.5rem">
+          <i class="fas fa-store"></i> Store'ga o'tish
+        </a>
+      </div>
+      
+    </div>
+  </section>
+
+  <footer class="footer" style="padding:2rem 0">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;border-top:none">
+        <div class="footer-copy">© 2025 NexusVault Inc.</div>
+        <a href="products.html" style="font-size:0.85rem;color:var(--text-muted)">← Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const CSRF = 'static-token';
+    async function removeFromWishlist(productId) {
+      try {
+        const res = await fetch(`/wishlist/toggle/${productId}/`, {
+          method: 'POST',
+          headers: { 'X-CSRFToken': CSRF, 'Content-Type': 'application/json' }
+        });
+        const data = await res.json();
+        if (data.success && data.action === 'removed') {
+          const card = document.getElementById('wl-card-' + productId);
+          if (card) { card.style.opacity='0'; card.style.transform='scale(0.95)'; card.style.transition='0.3s'; setTimeout(() => card.remove(), 300); }
+          if (typeof showToast === 'function') showToast('Wishlistdan o\'chirildi', 'info');
+        }
+      } catch(e) { console.error(e); }
+    }
+  </script>
+<script src="js/static-data.js"></script>
+<script src="js/static-runtime.js"></script>
+<script src="js/nexus-enhancements.js"></script>
+</body>
+</html>
